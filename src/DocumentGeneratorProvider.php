@@ -40,6 +40,11 @@ class DocumentGeneratorProvider extends BaseBootableServiceProvider
         });
     }
 
+    protected function translationsPath(): ?string
+    {
+        return PathsHelpers::resources('/lang');
+    }
+
     protected function registerCommands()
     {
         $this->commands(

@@ -30,6 +30,14 @@ Field types are discovered recursively from the folders configured under `fields
 
 Types may return one or more merge tags from `providesTags()`. A field record stores the merge tag and resolves it to its discovered type when `getType()` is called.
 
+### Frontend letter downloads
+
+The frontend letter controller trait provides a `download()` action for a short loading page before `generate()` is called. Add a route for both actions and link users to `download`; after a three-second countdown, the page starts generation in a hidden frame and returns to the recipient's canonical URL. A manual download link is also available if automatic navigation is unavailable.
+
+The generation URL preserves the current query parameters and updates `type` and `id_item` from the resolved recipient. Override `getGenerationUrl()`, `getLetterRecipientQuery()`, or `getRecipientReturnUrl()` in the consuming controller when an application uses custom routes or recipient identifiers. The shared template is `DocumentGenerator/letter_downloads/download`; override `getDownloadViewPath()` or the `downloadHtmlResponse()` response method to customize the page.
+
+English and Romanian package catalogs are registered from `resources/lang` by `DocumentGeneratorProvider`. Translation files are split by controller root: `letters.php`, `letter-fields.php`, and `letter-downloads.php`; each file keeps its full root-prefixed translation keys.
+
 ### PDF engine compatibility
 
 PDF import uses FPDI 2.x and its legacy TCPDF internals, so this package requires TCPDF 6.11 or later within the 6.x series. TCPDF 7 is not compatible with the current FPDI integration.

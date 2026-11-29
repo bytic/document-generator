@@ -6,7 +6,7 @@ use ByTIC\DocumentGenerator\Utility\DocumentGeneratorModels;
 use ByTIC\DocumentGenerator\Utility\PackageConfig;
 use Phinx\Migration\AbstractMigration;
 
-final class LetterFieldsTable extends AbstractMigration
+final class PdfLetterFieldsTable extends AbstractMigration
 {
     public function change(): void
     {

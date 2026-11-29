@@ -12,6 +12,8 @@ use Nip\Records\RecordManager;
  */
 abstract class BaseManager extends RecordManager
 {
+    use \ByTIC\Records\Behaviors\I18n\I18nRecordsTrait;
+
     public function generateTable(): string
     {
         $key = $this->getTableKey();

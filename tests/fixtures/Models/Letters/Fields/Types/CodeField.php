@@ -2,8 +2,8 @@
 
 namespace ByTIC\DocumentGenerator\Tests\Fixtures\Models\Letters\Fields\Types;
 
-use ByTIC\DocumentGenerator\LetterFields\Types\AbstractType;
-use ByTIC\DocumentGenerator\LetterFields\Types\Behaviors\BarcodeTypeTrait;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\Types\AbstractType;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\Types\Behaviors\BarcodeTypeTrait;
 
 /**
  * Class CodeField

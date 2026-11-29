@@ -6,7 +6,7 @@ namespace ByTIC\DocumentGenerator\LetterFields\Models;
 use ByTIC\DataObjects\Casts\Metadata\AsMetadataObject;
 use ByTIC\DataObjects\Casts\Metadata\Metadata;
 use ByTIC\DocumentGenerator\LetterFields\Models\Attributes\TextTransform;
-use ByTIC\DocumentGenerator\LetterFields\Types\AbstractType;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\Types\AbstractType;
 use ByTIC\DocumentGenerator\Letters\Models\LetterTrait;
 use ByTIC\Models\SmartProperties\RecordsTraits\HasTypes\RecordTrait as HasTypeRecordTrait;
 use Nip\Records\Traits\AbstractTrait\RecordTrait as Record;
@@ -26,7 +26,6 @@ use setasign\Fpdi\Fpdi;
  * @property string|Metadata $metadata
  *
  * @method FieldsTrait getManager()
- * @method AbstractType getType()
  */
 trait FieldTrait
 {
@@ -53,6 +52,16 @@ trait FieldTrait
     public function getTypeValue()
     {
         return $this->getManager()->getFieldTypeFromMergeTag($this->field);
+    }
+
+    public function getType()
+    {
+        $type = $this->getTypeValue();
+        if ($type === null) {
+            return $this->getSmartProperty('Type');
+        }
+
+        return $this->getNewType($type);
     }
 
     /**

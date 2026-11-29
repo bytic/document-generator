@@ -6,6 +6,7 @@ use ByTIC\DocumentGenerator\LetterFields\Models\LetterFields;
 use ByTIC\DocumentGenerator\LetterIssuers\Models\LetterIssuers;
 use ByTIC\DocumentGenerator\Letters\Models\Letters;
 use ByTIC\DocumentGenerator\LetterStats\Models\LetterStats;
+use ByTIC\DocumentGenerator\Utility\PathsHelpers;
 
 return [
     'models' => [
@@ -25,5 +26,16 @@ return [
     'database' => [
         'connection' => null,
         'migrations' => false,
+    ],
+    'fields' => [
+        'discovery' => [
+            'paths' => [
+                'document-generator' => [
+                    'namespace' => 'ByTIC\\DocumentGenerator\\LetterFieldsTypes\\Types',
+                    'path' => PathsHelpers::basePath() . '/src/LetterFieldsTypes/Types',
+                ],
+            ],
+        ],
+        'classmap' => [],
     ],
 ];

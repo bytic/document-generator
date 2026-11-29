@@ -13,29 +13,46 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * Class LetterTraitTest
+ * Class PdfLetterTraitTest
  * @package ByTIC\DocumentGenerator\Tests\Letters
  */
-class LetterTraitTest extends AbstractTest
+class PdfLetterTraitTest extends AbstractTest
 {
     public function testUploadFromRequestValid()
     {
+        do {
+            $letterId = random_int(1000000, 9999999);
+            $targetDirectory = TEST_FIXTURE_PATH . '/files/letter_letters/' . $letterId;
+        } while (file_exists($targetDirectory));
+
+        $fileName = 'test original name ' . bin2hex(random_bytes(8)) . '.pdf';
+        $targetFilePath = $targetDirectory . '/' . $fileName;
+
         $letter = new Letter();
-        $letter->id = 10;
+        $letter->id = $letterId;
 
         $letter->setManager(Letters::instance());
 
         $uploadedFile = new UploadedFile(
             TEST_FIXTURE_PATH . '/files/file.pdf',
-            'test original name.pdf',
+            $fileName,
             'application/pdf',
             null,
             true
         );
 
-        $response = $letter->uploadFromRequest($uploadedFile);
-        parent::assertInstanceOf(Media::class, $response);
-        self::assertFileExists(TEST_FIXTURE_PATH . '/files/letter_letters/10/test original name.pdf');
+        try {
+            $response = $letter->uploadFromRequest($uploadedFile);
+            parent::assertInstanceOf(Media::class, $response);
+            self::assertFileExists($targetFilePath);
+        } finally {
+            if (is_file($targetFilePath)) {
+                unlink($targetFilePath);
+            }
+            if (is_dir($targetDirectory) && array_diff(scandir($targetDirectory), ['.', '..']) === []) {
+                rmdir($targetDirectory);
+            }
+        }
     }
 
     public function testUploadFromRequestWithInvalidFileType()

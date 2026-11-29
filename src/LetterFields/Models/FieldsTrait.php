@@ -2,7 +2,8 @@
 
 namespace ByTIC\DocumentGenerator\LetterFields\Models;
 
-use ByTIC\DocumentGenerator\LetterFields\Types\AbstractType;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\Types\AbstractType;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\FieldFolderBuilders;
 use ByTIC\DocumentGenerator\Letters\Models\LettersTrait;
 use ByTIC\Models\SmartProperties\RecordsTraits\HasTypes\RecordsTrait as HasTypeRecordsTrait;
 use Nip\MailModule\Models\EmailsTable\EmailTrait;
@@ -109,6 +110,7 @@ trait FieldsTrait
 
     protected function registerSmartPropertyType()
     {
-        $this->registerSmartProperty('field', 'Type');
+        $definition = FieldFolderBuilders::create($this, 'field', 'Type');
+        $this->addSmartPropertyDefinition($definition);
     }
 }

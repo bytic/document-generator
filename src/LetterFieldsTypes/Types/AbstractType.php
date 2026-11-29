@@ -1,14 +1,14 @@
 <?php
 declare(strict_types=1);
 
-namespace ByTIC\DocumentGenerator\LetterFields\Types;
+namespace ByTIC\DocumentGenerator\LetterFieldsTypes\Types;
 
 use ByTIC\DocumentGenerator\LetterFields\Models\FieldTrait;
-use ByTIC\DocumentGenerator\LetterFields\Types\Behaviors\TextTypeTrait;
+use ByTIC\DocumentGenerator\LetterFieldsTypes\Types\Behaviors\TextTypeTrait;
 
 /**
  * Class AbstractType
- * @package ByTIC\DocumentGenerator\LetterFields\Types
+ * @package ByTIC\DocumentGenerator\LetterFieldsTypes\Types
  *
  * @method FieldTrait getItem()
  */

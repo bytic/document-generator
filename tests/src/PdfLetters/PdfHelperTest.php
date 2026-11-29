@@ -5,7 +5,7 @@ namespace ByTIC\DocumentGenerator\Tests\Letters;
 use ByTIC\DocumentGenerator\PdfWriter\PdfHelper;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
 
-class LetterHelperTest extends AbstractTest
+class PdfHelperTest extends AbstractTest
 {
     public function testPdfYPositionUsesExplicitPageWithoutChangingCoordinates()
     {

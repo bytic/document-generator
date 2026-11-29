@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace ByTIC\DocumentGenerator\LetterFields\Types\Behaviors;
+namespace ByTIC\DocumentGenerator\LetterFieldsTypes\Types\Behaviors;
 
 use ByTIC\DocumentGenerator\PdfWriter\PdfHelper;
 use Nip\Records\Traits\AbstractTrait\RecordTrait as Record;
@@ -9,7 +9,7 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 
 /**
  * Trait BarcodeTypeTrait
- * @package ByTIC\DocumentGenerator\LetterFields\Types
+ * @package ByTIC\DocumentGenerator\LetterFieldsTypes\Types
  */
 trait BarcodeTypeTrait
 {

@@ -5,7 +5,7 @@ namespace ByTIC\DocumentGenerator\LetterFieldsTypes\Types\Behaviors;
 
 use ByTIC\DocumentGenerator\PdfWriter\PdfHelper;
 use Nip\Records\Traits\AbstractTrait\RecordTrait as Record;
-use setasign\Fpdi\Tcpdf\Fpdi;
+use TCPDF;
 
 /**
  * Trait BarcodeTypeTrait
@@ -14,7 +14,7 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 trait BarcodeTypeTrait
 {
     /**
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      * @param Record $model
      */
     public function addToPdf($pdf, $model)

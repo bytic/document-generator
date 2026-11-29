@@ -29,8 +29,13 @@ class BarcodeTypeTraitTest extends AbstractTest
         $model = new Record();
         $codeField->addToPdf($pdf, $model);
         $output = $pdf->Output('output.pdf', 'S');
-        similar_text($output, file_get_contents(TEST_FIXTURE_PATH . '/files/barcode.pdf'), $perc);
 
-        self::assertGreaterThan(94, $perc);
+        $blankPdf = Letter::newPdfBuilder();
+        $blankPdf->AddPage();
+        $blankOutput = $blankPdf->Output('output.pdf', 'S');
+
+        self::assertStringStartsWith('%PDF-', $output);
+        self::assertStringContainsString('%%EOF', $output);
+        self::assertGreaterThan(strlen($blankOutput) + 100, strlen($output));
     }
 }

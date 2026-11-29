@@ -4,14 +4,14 @@ declare(strict_types=1);
 namespace ByTIC\DocumentGenerator\PdfWriter;
 
 use ByTIC\DocumentGenerator\LetterFields\Models\FieldTrait;
-use setasign\Fpdi\Tcpdf\Fpdi;
+use TCPDF;
 
 /**
  *
  */
 abstract class AbstractObject
 {
-    protected Fpdi $pdf;
+    protected TCPDF $pdf;
 
     protected $value;
 
@@ -21,7 +21,7 @@ abstract class AbstractObject
 
     /**
      * @param FieldTrait $field
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      */
     public static function fromField($field, $value, $pdf)
     {

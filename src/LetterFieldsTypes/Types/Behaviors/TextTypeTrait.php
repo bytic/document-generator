@@ -5,7 +5,7 @@ namespace ByTIC\DocumentGenerator\LetterFieldsTypes\Types\Behaviors;
 
 use ByTIC\DocumentGenerator\PdfWriter\TextLine;
 use Nip\Records\Traits\AbstractTrait\RecordTrait as Record;
-use setasign\Fpdi\Tcpdf\Fpdi;
+use TCPDF;
 
 /**
  * Trait TextTypeTrait
@@ -14,7 +14,7 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 trait TextTypeTrait
 {
     /**
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      * @param Record $model
      */
     public function addToPdf($pdf, $model)

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\PdfWriter;
 
-use setasign\Fpdi\Tcpdf\Fpdi;
+use TCPDF;
 
 /**
  * Class PdfHelper
@@ -12,7 +12,7 @@ use setasign\Fpdi\Tcpdf\Fpdi;
 class PdfHelper
 {
     /**
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      * @param $value
      * @param $x
      * @param null $align
@@ -36,7 +36,7 @@ class PdfHelper
     }
 
     /**
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      * @param $value
      * @param $y
      * @return int|string
@@ -61,7 +61,7 @@ class PdfHelper
     }
 
     /**
-     * @param Fpdi $pdf
+     * @param TCPDF $pdf
      * @param array $colors
      * @param bool $ret
      * @return string

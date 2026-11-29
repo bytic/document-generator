@@ -3,14 +3,13 @@ declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\PdfWriter;
 
-use setasign\Fpdi\Tcpdf\Fpdi;
 use TCPDF;
 
 class DrawGuidelines
 {
-    protected Fpdi|TCPDF $pdf;
+    protected TCPDF $pdf;
 
-    public static function forPdf(Fpdi|TCPDF $pdf): self
+    public static function forPdf(TCPDF $pdf): self
     {
         $instance = new self();
         $instance->pdf = $pdf;

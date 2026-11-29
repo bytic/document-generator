@@ -8,6 +8,7 @@ use ByTIC\DocumentGenerator\LetterDownloads\Models\DownloadsTrait;
 use ByTIC\DocumentGenerator\LetterFields\Models\FieldTrait;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\UploadFromRequest;
 use ByTIC\DocumentGenerator\PdfWriter\DrawGuidelines;
+use ByTIC\DocumentGenerator\PdfWriter\Tcpdf7;
 use ByTIC\MediaLibrary\HasMedia\HasMediaTrait;
 use ByTIC\MediaLibrary\HasMedia\Interfaces\HasMedia;
 use ByTIC\MediaLibrary\Media\Media;
@@ -319,7 +320,7 @@ trait LetterTrait
     }
 
     /**
-     * @return Fpdi\Tcpdf\Fpdi|TCPDF
+     * @return Fpdi\Tcpdf\Fpdi|Tcpdf7
      * @throws Fpdi\PdfParser\CrossReference\CrossReferenceException
      * @throws Fpdi\PdfParser\Filter\FilterException
      * @throws Fpdi\PdfParser\PdfParserException
@@ -416,11 +417,16 @@ trait LetterTrait
 
     /**
      * @param mixed ...$params
-     * @return Fpdi\Tcpdf\Fpdi
+     * @return Fpdi\Tcpdf\Fpdi|Tcpdf7
      */
     public static function newPdfBuilder(...$params)
     {
-        $pdf = new Fpdi\Tcpdf\Fpdi(...$params);
+        if (class_exists(\Com\Tecnick\Pdf\Tcpdf::class)
+            && method_exists(\Com\Tecnick\Pdf\Tcpdf::class, 'setImportSourceData')) {
+            $pdf = new Tcpdf7(...$params);
+        } else {
+            $pdf = new Fpdi\Tcpdf\Fpdi(...$params);
+        }
         $pdf->setPrintHeader(false);
         $pdf->SetCreator(PDF_CREATOR);
         $pdf->SetAuthor(Helpers::author());

@@ -10,8 +10,8 @@ use ByTIC\DocumentGenerator\Letters\Models\LetterTrait;
 use ByTIC\MediaLibrary\Exceptions\FileCannotBeAdded\FileUnacceptableForCollection;
 use ByTIC\MediaLibrary\Media\Media;
 use RuntimeException;
-use setasign\Fpdi;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use TCPDF;
 
 /**
  *
@@ -47,7 +47,7 @@ class UploadFromRequest extends Action
             return $uploadedFile->getErrorMessage();
         }
 
-        if (!$this->canOpenPdfWithFpdi($uploadedFile)) {
+        if (!$this->canOpenPdf($uploadedFile)) {
             return 'INVALID_PDF_CONTENT_ERROR';
         }
 
@@ -67,7 +67,7 @@ class UploadFromRequest extends Action
         return $newMedia;
     }
 
-    protected function canOpenPdfWithFpdi(UploadedFile $uploadedFile): bool
+    protected function canOpenPdf(UploadedFile $uploadedFile): bool
     {
         $path = $uploadedFile->getRealPath();
         if (!$path || !is_file($path)) {
@@ -83,7 +83,7 @@ class UploadFromRequest extends Action
         } catch (\Throwable $throwable) {
             return false;
         } finally {
-            if ($pdf instanceof Fpdi\Tcpdf\Fpdi) {
+            if ($pdf instanceof TCPDF) {
                 $pdf->close();
             }
         }

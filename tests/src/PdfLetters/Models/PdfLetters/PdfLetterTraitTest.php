@@ -7,10 +7,13 @@ use ByTIC\DocumentGenerator\Tests\Fixtures\Models\MediaRecords\MediaRecord;
 use ByTIC\DocumentGenerator\Tests\Fixtures\Models\Letters\Letter;
 use ByTIC\DocumentGenerator\Tests\Fixtures\Models\Letters\Letters;
 use ByTIC\DocumentGenerator\Tests\Fixtures\Models\Recipients\Recipient;
+use ByTIC\DocumentGenerator\PdfWriter\Tcpdf7;
+use ByTIC\DocumentGenerator\PdfWriter\TextLine;
 use ByTIC\MediaLibrary\Media\Media;
 use Nip\Filesystem\File;
 use setasign\Fpdi\Tcpdf\Fpdi;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use TCPDF;
 
 /**
  * Class PdfLetterTraitTest
@@ -114,6 +117,31 @@ class PdfLetterTraitTest extends AbstractTest
         $letter->setManager(Letters::instance());
 
         $pdf = $letter->generateNewPdfObj();
+        self::assertGreaterThan(0, $pdf->getNumPages());
+
+        $field = new class {
+            public $x = 10;
+            public $y = 10;
+            public $size = 12;
+            public $align = 'left';
+
+            public function getPage(): int
+            {
+                return 1;
+            }
+
+            public function getColorArray(): array
+            {
+                return [0, 0, 0];
+            }
+
+            public function getMetaData($name)
+            {
+                return null;
+            }
+        };
+        TextLine::fromField($field, 'Imported PDF field', $pdf)->write();
+
         $output = $pdf->Output('output.pdf', 'S');
 
         parent::assertStringStartsWith('%PDF-1.7', $output);
@@ -154,6 +182,11 @@ class PdfLetterTraitTest extends AbstractTest
         };
 
         $pdf = $letter->generateFile($recipient, $mediaRecord);
-        self::assertInstanceOf(Fpdi::class, $pdf);
+        self::assertInstanceOf(TCPDF::class, $pdf);
+        if (class_exists(\Com\Tecnick\Pdf\Tcpdf::class)) {
+            self::assertInstanceOf(Tcpdf7::class, $pdf);
+        } else {
+            self::assertInstanceOf(Fpdi::class, $pdf);
+        }
     }
 }

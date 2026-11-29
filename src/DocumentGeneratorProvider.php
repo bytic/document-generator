@@ -7,13 +7,13 @@ use ByTIC\DocumentGenerator\Letters\Console\DownloadStatsProcess;
 use ByTIC\DocumentGenerator\Letters\LettersManager;
 use ByTIC\DocumentGenerator\Utility\PackageConfig;
 use ByTIC\DocumentGenerator\Utility\PathsHelpers;
-use Nip\Container\ServiceProviders\Providers\AbstractSignatureServiceProvider;
+use ByTIC\PackageBase\BaseBootableServiceProvider;
 
 /**
  * Class DocumentGeneratorProvider
  * @package ByTIC\DocumentGenerator
  */
-class DocumentGeneratorProvider extends AbstractSignatureServiceProvider
+class DocumentGeneratorProvider extends BaseBootableServiceProvider
 {
     public const NAME = 'document-generator';
 

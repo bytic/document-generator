@@ -27,6 +27,9 @@ return [
         'connection' => null,
         'migrations' => false,
     ],
+    'recaptcha' => [
+        'enabled' => false,
+    ],
     'fields' => [
         'discovery' => [
             'paths' => [

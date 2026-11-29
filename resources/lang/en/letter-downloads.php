@@ -26,4 +26,8 @@ return [
     'letter-downloads.labels.loading.download_now' => 'Start download now',
     'letter-downloads.labels.loading.return' => 'Return to the previous page',
     'letter-downloads.labels.loading.no_javascript' => 'Automatic download is unavailable. Use the link below to start it.',
+    'letter-downloads.labels.recaptcha.title' => 'Confirm you are not a robot',
+    'letter-downloads.labels.recaptcha.description' => 'Complete the reCAPTCHA before downloading your letter.',
+    'letter-downloads.labels.recaptcha.submit' => 'Verify and download',
+    'letter-downloads.labels.recaptcha.failed' => 'Please confirm the reCAPTCHA before downloading your letter.',
 ];

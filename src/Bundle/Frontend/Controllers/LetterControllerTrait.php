@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace ByTIC\DocumentGenerator\Bundle\Frontend\Controllers;
 
 use ByTIC\DocumentGenerator\Bundle\Frontend\Controllers\AbstractControllerTrait as BundleFrontendAbstractControllerTrait;
+use ByTIC\DocumentGenerator\Base\Recaptcha\ControllerTrait as RecaptchaControllerTrait;
 use ByTIC\DocumentGenerator\Letters\Models\LettersTrait;
 use ByTIC\DocumentGenerator\Letters\Models\LetterTrait;
 use ByTIC\DocumentGenerator\Utility\ViewUtility;
@@ -19,6 +20,7 @@ use Nip\Http\Response\Response;
 trait LetterControllerTrait
 {
     use BundleFrontendAbstractControllerTrait;
+    use RecaptchaControllerTrait;
 
     public function download(): void
     {
@@ -29,6 +31,9 @@ trait LetterControllerTrait
                 'countdown' => 3,
                 'generationUrl' => $this->getGenerationUrl($recipient),
                 'returnUrl' => $this->getRecipientReturnUrl($recipient),
+                'recaptchaEnabled' => $this->isRecaptchaEnabled(),
+                'recaptchaSiteKey' => $this->getRecaptchaSiteKey(),
+                'recaptchaFailed' => $this->hasRecaptchaFailed(),
             ]
         );
         $payload->withFormat('html');
@@ -57,9 +62,19 @@ trait LetterControllerTrait
     {
         $recipient = $this->getLetterRecipientFromRequest();
 
+        if (!$this->isRecaptchaValid()) {
+            $this->redirect($this->getDownloadUrl($recipient));
+            return;
+        }
+
         /** @var LetterTrait $diploma */
         $diploma = $this->getLetterFromRecipient($recipient);
 
+        $this->generateDownload($diploma, $recipient);
+    }
+
+    protected function generateDownload($diploma, $recipient): void
+    {
         $diploma->addDownload($recipient);
 
         $diploma->download($recipient);
@@ -72,6 +87,15 @@ trait LetterControllerTrait
         $query = array_merge($query, $this->getLetterRecipientQuery($recipient));
 
         return $this->getModelManager()->compileURL('generate', $query);
+    }
+
+    protected function getDownloadUrl($recipient): string
+    {
+        $query = $this->getRequest()->query->all();
+        $query = array_merge($query, $this->getLetterRecipientQuery($recipient));
+        $query['recaptcha_failed'] = '1';
+
+        return $this->getModelManager()->compileURL('download', $query);
     }
 
     protected function getLetterRecipientQuery($recipient): array

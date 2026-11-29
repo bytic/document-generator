@@ -32,11 +32,13 @@ Types may return one or more merge tags from `providesTags()`. A field record st
 
 ### Frontend letter downloads
 
-The frontend letter controller trait provides a `download()` action for a short loading page before `generate()` is called. Add a route for both actions and link users to `download`; after a three-second countdown, the page starts generation in a hidden frame and returns to the recipient's canonical URL. A manual download link is also available if automatic navigation is unavailable.
+The frontend letter controller trait provides a `download()` action before `generate()` is called. Add a route for both actions and link users to `download`; when reCAPTCHA is disabled, the page uses a three-second countdown before starting generation in a hidden frame and returns to the recipient's canonical URL. When reCAPTCHA is enabled, users must complete the widget and submit its response before generation.
 
 The generation URL preserves the current query parameters and updates `type` and `id_item` from the resolved recipient. Override `getGenerationUrl()`, `getLetterRecipientQuery()`, or `getRecipientReturnUrl()` in the consuming controller when an application uses custom routes or recipient identifiers. The shared template is `DocumentGenerator/letter_downloads/download`; override `getDownloadViewPath()` or the `downloadHtmlResponse()` response method to customize the page.
 
 English and Romanian package catalogs are registered from `resources/lang` by `DocumentGeneratorProvider`. Translation files are split by controller root: `letters.php`, `letter-fields.php`, and `letter-downloads.php`; each file keeps its full root-prefixed translation keys.
+
+reCAPTCHA protection for letter downloads is disabled by default. Enable it in the application configuration with `document-generator.recaptcha.enabled` (or set `'recaptcha' => ['enabled' => true]` in `config/document-generator.php`); when enabled, users must complete the widget before the letter is generated. The Google integration is provided by `bytic/google-recaptcha`, which this package declares as a development dependency. Applications that enable reCAPTCHA in production must also install it with `composer require bytic/google-recaptcha` and configure `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET_KEY`; a missing verifier or unsuccessful response blocks generation.
 
 ### PDF engine compatibility
 

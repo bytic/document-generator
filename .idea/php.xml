@@ -274,6 +274,8 @@
       <path value="$PROJECT_DIR$/vendor/webmozart/assert" />
       <path value="$PROJECT_DIR$/vendor/webmozart/path-util" />
       <path value="$PROJECT_DIR$/vendor/weirdan/doctrine-psalm-plugin" />
+      <path value="$PROJECT_DIR$/vendor/google/recaptcha" />
+      <path value="$PROJECT_DIR$/vendor/bytic/google-recaptcha" />
     </include_path>
   </component>
   <component name="PhpStan">

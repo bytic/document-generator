@@ -47,7 +47,8 @@
     "bytic/cache": "^1.0|^2.0",
     "bytic/console": "^1.0|^2.0",
     "phpoffice/phpspreadsheet": "^5.0",
-    "bytic/phpqatools": "^1.0"
+    "bytic/phpqatools": "^1.0",
+    "bytic/google-recaptcha": "^1.0"
   },
   "suggest": {
     "bytic/controllers": "^1.0|^2.0"

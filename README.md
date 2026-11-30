@@ -32,9 +32,9 @@ Types may return one or more merge tags from `providesTags()`. A field record st
 
 ### Admin letter parent panel
 
-The reusable admin panel is available at `resources/views/admin/letter_parents/panel.php`. Add `ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterParentControllerTrait` to a parent admin controller to register the admin views and expose `prepareLetterParentView($item)`. Call this method from the controller's existing `view()` action with the parent record to add `item` and its existing `letter` (or `null`) to the view payload, without replacing the controller's view logic.
+The reusable admin parent panel is available at `resources/views/admin/letter_parents/modules/panels/item-letter.php`. Add `ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterParentControllerTrait` to a parent admin controller to register the admin views and expose `prepareLetterParentView($item)`. Call this method from the controller's existing `view()` action with the parent record to add `item`, its existing `letter` (or `null`), and the upload context to the view payload, without replacing the controller's view logic.
 
-When no letter exists, the panel renders a multipart form to the letters manager's upload URL. It submits the letter file in the `letter` field and the parent's morph name and ID in the `type` and `id_item` fields expected by the existing upload action. An optional `$this->lettersManager` may be provided to the panel to supply labels, messages, and the upload URL.
+When no letter exists, the panel reuses `resources/views/admin/letter_letters/modules/item/upload.php` to render the multipart upload form. It submits the letter file in the `letter` field and the parent's morph name and ID in the `type` and `id_item` fields expected by the existing upload action; the parent panel does not render this form when there is no parent record. An optional `$this->lettersManager` may be provided to supply labels, messages, and the upload URL.
 
 ### Frontend letter downloads
 

@@ -56,10 +56,42 @@ class LetterParentPanelViewTest extends TestCase
             self::assertStringContainsString('name="type" value="team&amp;&quot;division"', $html);
             self::assertStringContainsString('name="id_item" value="42"', $html);
             self::assertStringContainsString('type="file" name="letter"', $html);
-            self::assertStringContainsString('Upload letter', $html);
+            self::assertStringContainsString('Upload files', $html);
             self::assertStringNotContainsString('href=', $html);
             self::assertStringNotContainsString('<Parent & name>', $html);
         });
+    }
+
+    public function testPanelDoesNotRenderUploadFormWhenParentIsMissing(): void
+    {
+        $this->withTranslator(function (): void {
+            $html = $this->renderPanel(null, null, $this->createLettersManager());
+
+            self::assertStringContainsString('The letter does not exist', $html);
+            self::assertStringNotContainsString('<form', $html);
+        });
+    }
+
+    public function testSharedUploadViewRetainsLettersContextAndEscapesValues(): void
+    {
+        $parent = (object)['id' => '42&"'];
+        $view = new class($parent, $this->createLettersManager()) {
+            public $_parent;
+            public $_type = 'letter&"type';
+            public $lettersManager;
+
+            public function __construct($parent, $lettersManager)
+            {
+                $this->_parent = $parent;
+                $this->lettersManager = $lettersManager;
+            }
+        };
+
+        $html = $this->renderUploadView($view);
+
+        self::assertStringContainsString('name="type" value="letter&amp;&quot;type"', $html);
+        self::assertStringContainsString('name="id_item" value="42&amp;&quot;"', $html);
+        self::assertStringContainsString('action="/letters/upload?next=a&amp;name=&quot;upload&quot;"', $html);
     }
 
     private function renderPanel($letter, $item, $lettersManager): string
@@ -68,6 +100,7 @@ class LetterParentPanelViewTest extends TestCase
             public $letter;
             public $item;
             public $lettersManager;
+            public bool $letterParentUploadContext = true;
 
             public function __construct($letter, $item, $lettersManager)
             {
@@ -85,13 +118,56 @@ class LetterParentPanelViewTest extends TestCase
                     }
                 };
             }
+
+            public function load(string $viewPath): string
+            {
+                if ($viewPath !== 'DocumentGenerator/letter_letters/modules/item/upload') {
+                    throw new \RuntimeException('Unexpected view path: ' . $viewPath);
+                }
+
+                return $this->renderUploadView();
+            }
+
+            private function renderUploadView(): string
+            {
+                $bufferLevel = ob_get_level();
+                ob_start();
+                try {
+                    include PathsHelpers::views('/admin/letter_letters/modules/item/upload.php');
+
+                    return (string)ob_get_clean();
+                } finally {
+                    while (ob_get_level() > $bufferLevel) {
+                        ob_end_clean();
+                    }
+                }
+            }
         };
 
         $render = function (): string {
             $bufferLevel = ob_get_level();
             ob_start();
             try {
-                include PathsHelpers::views('/admin/letter_parents/panel.php');
+                include PathsHelpers::views('/admin/letter_parents/modules/panels/item-letter.php');
+
+                return (string)ob_get_clean();
+            } finally {
+                while (ob_get_level() > $bufferLevel) {
+                    ob_end_clean();
+                }
+            }
+        };
+
+        return $render->call($view);
+    }
+
+    private function renderUploadView(object $view): string
+    {
+        $render = function (): string {
+            $bufferLevel = ob_get_level();
+            ob_start();
+            try {
+                include PathsHelpers::views('/admin/letter_letters/modules/item/upload.php');
 
                 return (string)ob_get_clean();
             } finally {

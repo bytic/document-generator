@@ -26,8 +26,9 @@ trait LetterParentControllerTrait
 
         $this->payload()->with(
             [
-                'item' => $item,
+                'letter_parent' => $item,
                 'letter' => $letter,
+                'letter_type' => $item->getManager()->getMorphName(),
             ]
         );
     }

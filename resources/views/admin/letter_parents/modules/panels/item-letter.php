@@ -1,8 +1,12 @@
 <?php
+declare(strict_types=1);
+
+use ByTIC\DocumentGenerator\Utility\DocumentGeneratorModels;
+
 $escape = static function ($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 };
-$letters = $this->lettersManager ?? \ByTIC\DocumentGenerator\Utility\DocumentGeneratorModels::letters();
+$letters = $this->lettersManager ?? DocumentGeneratorModels::letters();
 ?>
 <div class="card card-inverse">
     <div class="card-header">
@@ -39,16 +43,9 @@ $letters = $this->lettersManager ?? \ByTIC\DocumentGenerator\Utility\DocumentGen
             </table>
         <?php } else { ?>
             <?= $this->Messages()->info($letters->getMessage('dnx')); ?>
-            <form action="<?= $escape($letters->getUploadURL()); ?>" method="post" enctype="multipart/form-data">
-                <input type="hidden" name="type" value="<?= $escape($this->item->getManager()->getMorphName()); ?>"/>
-                <input type="hidden" name="id_item" value="<?= $escape($this->item->id); ?>"/>
-                <div class="form-group">
-                    <input type="file" name="letter"/>
-                </div>
-                <button type="submit" class="btn btn-info">
-                    <?= $escape($letters->getLabel('upload')); ?>
-                </button>
-            </form>
+            <?php if ($this->item) { ?>
+                <?= $this->load('/letter_letters/modules/item/upload'); ?>
+            <?php } ?>
         <?php } ?>
     </div>
 </div>

@@ -7,8 +7,10 @@ use ByTIC\DocumentGenerator\LetterDownloads\Models\DownloadsTrait;
 use ByTIC\DocumentGenerator\Letters\Actions\Finder\GetLetterByParent;
 use ByTIC\DocumentGenerator\LetterStats\Models\StatsTrait;
 use ByTIC\DocumentGenerator\Utility\DocumentGeneratorModels;
+use ByTIC\DocumentGenerator\Utility\PackageConfig;
 use ByTIC\MediaLibrary\HasMedia\HasMediaRecordsTrait;
 use Nip\Records\AbstractModels\RecordManager;
+use Nip\Records\Locator\ModelLocator;
 use Nip\Records\Traits\AbstractTrait\RecordsTrait as AbstractRecordsTrait;
 
 /**
@@ -48,20 +50,14 @@ trait LettersTrait
         return $this->getRelation('Stats')->getWith();
     }
 
-    /**
-     * @param $type
-     * @return AbstractRecordsTrait
-     */
-    abstract public function getParentManagerFromType($type);
-
     protected function initRelations()
     {
         /** @noinspection PhpUndefinedClassInspection */
         parent::initRelations();
-        $this->initRelationsDocument();
+        $this->initRelationsDocumentGenerator();
     }
 
-    protected function initRelationsDocument()
+    protected function initRelationsDocumentGenerator(): void
     {
         $this->initLetterFieldsRelation();
         $this->initDownloadsRelation();
@@ -104,4 +100,19 @@ trait LettersTrait
      * @return string
      */
     abstract public function getPrimaryFK();
+
+    public function getPrimaryKey(): string
+    {
+        return 'id';
+    }
+
+    public function generateTable(): string
+    {
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, 'letter_letters');
+    }
+
+    public function getParentManagerFromType($type)
+    {
+        return ModelLocator::instance()->getManager($type);
+    }
 }

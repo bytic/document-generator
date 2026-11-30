@@ -15,21 +15,9 @@ use Nip\Utility\Traits\SingletonTrait;
  */
 class Letters extends BaseManager
 {
+
+    public const TABLE = 'letter_letters';
+    public const CONTROLLER = 'letter-letters';
+
     use LettersTrait;
-    use SingletonTrait;
-
-    public function getPrimaryKey(): string
-    {
-        return 'id';
-    }
-
-    public function generateTable(): string
-    {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, 'letter_letters');
-    }
-
-    public function getParentManagerFromType($type)
-    {
-        return null;
-    }
 }

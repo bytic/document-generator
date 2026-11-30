@@ -29,6 +29,27 @@ abstract class BaseManager extends RecordManager
 
     protected function defaultTableName(): string
     {
+        if (defined('static::TABLE')) {
+            return static::TABLE;
+        }
+
         return strtolower((new \ReflectionClass($this))->getShortName());
+    }
+
+    /**
+     * @return string
+     */
+    public function getTranslateRoot()
+    {
+        return $this->getController();
+    }
+
+    protected function generateController(): string
+    {
+        if (defined('static::CONTROLLER')) {
+            return static::CONTROLLER;
+        }
+
+        return $this->getTable();
     }
 }

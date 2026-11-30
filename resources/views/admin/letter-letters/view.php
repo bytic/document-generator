@@ -12,11 +12,11 @@ $recordId = $record && isset($record->id) ? (int)$record->id : 0;
 
 <div class="row">
     <div class="col-sm-5">
-        <?= $this->load('/letter_letters/modules/panels/item-details'); ?>
-        <?= $this->load('/letter_letters/modules/panels/item-form'); ?>
-        <?= $this->load('/letter_letters/modules/panels/item-upload'); ?>
+        <?= $this->load('/letter-letters/modules/panels/item-details'); ?>
+        <?= $this->load('/letter-letters/modules/panels/item-form'); ?>
+        <?= $this->load('/letter-letters/modules/panels/item-upload'); ?>
     </div>
     <div class="col-sm-7">
-        <?= $this->load('/letter_letters/modules/panels/item-fields'); ?>
+        <?= $this->load('/letter-letters/modules/panels/item-fields'); ?>
     </div>
 </div>

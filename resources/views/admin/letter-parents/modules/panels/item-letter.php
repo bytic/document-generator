@@ -44,7 +44,7 @@ $letters = $this->lettersManager ?? DocumentGeneratorModels::letters();
         <?php } else { ?>
             <?= $this->Messages()->info($letters->getMessage('dnx')); ?>
             <?php if ($this->item) { ?>
-                <?= $this->load('/letter_letters/modules/item/upload'); ?>
+                <?= $this->load('/letter-letters/modules/item/upload'); ?>
             <?php } ?>
         <?php } ?>
     </div>

@@ -39,7 +39,7 @@ $importLinks = $this->importLinks;
         </div>
     </div>
 
-    <?= $this->load('/letter_fields/modules/list-letter'); ?>
+    <?= $this->load('/letter-fields/modules/list-letter'); ?>
 
 
     <div class="card-footer d-flex align-items-center justify-content-between">

@@ -30,6 +30,12 @@ Field types are discovered recursively from the folders configured under `fields
 
 Types may return one or more merge tags from `providesTags()`. A field record stores the merge tag and resolves it to its discovered type when `getType()` is called.
 
+### Admin letter parent panel
+
+The reusable admin panel is available at `resources/views/admin/letter_parents/panel.php`. Add `ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterParentControllerTrait` to a parent admin controller to register the admin views and expose `prepareLetterParentView($item)`. Call this method from the controller's existing `view()` action with the parent record to add `item` and its existing `letter` (or `null`) to the view payload, without replacing the controller's view logic.
+
+When no letter exists, the panel renders a multipart form to the letters manager's upload URL. It submits the letter file in the `letter` field and the parent's morph name and ID in the `type` and `id_item` fields expected by the existing upload action. An optional `$this->lettersManager` may be provided to the panel to supply labels, messages, and the upload URL.
+
 ### Frontend letter downloads
 
 The frontend letter controller trait provides a `download()` action before `generate()` is called. Add a route for both actions and link users to `download`; when reCAPTCHA is disabled, the page uses a three-second countdown before starting generation in a hidden frame and returns to the recipient's canonical URL. When reCAPTCHA is enabled, users must complete the widget and submit its response before generation.

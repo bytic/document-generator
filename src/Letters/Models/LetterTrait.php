@@ -78,11 +78,11 @@ trait LetterTrait
     public function getFile()
     {
         $files = $this->getFiles();
-        if (count($files) < 1) {
-            return false;
+        if (count($files) == 1) {
+            return $files->first();
         }
 
-        return $files->getDefaultMedia();
+        return false;
     }
 
     /**

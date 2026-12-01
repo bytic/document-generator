@@ -111,6 +111,11 @@ trait LettersTrait
         return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, 'letter_letters');
     }
 
+    protected function generateMorphName(): string
+    {
+        return Letters::CONTROLLER;
+    }
+
     public function getParentManagerFromType($type)
     {
         return ModelLocator::instance()->getManager($type);

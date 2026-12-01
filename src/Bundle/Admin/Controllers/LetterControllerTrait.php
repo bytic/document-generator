@@ -3,7 +3,6 @@
 namespace ByTIC\DocumentGenerator\Bundle\Admin\Controllers;
 
 use ByTIC\DocumentGenerator\Letters\Actions\Finder\GetLetterByParent;
-use ByTIC\DocumentGenerator\Letters\Actions\Finder\GetOrCreateLetterByParent;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\ImportFieldsFrom;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\UploadFromRequest;
 use ByTIC\DocumentGenerator\Letters\Actions\Url\GenerateLetterViewUrl;
@@ -76,7 +75,7 @@ trait LetterControllerTrait
             return;
         }
 
-        $letter = GetOrCreateLetterByParent::for($parent)->andCreate()->handle();
+        $letter = GetLetterByParent::for($parent)->andCreate()->handle();
 
         if (!$letter) {
             return;

@@ -48,4 +48,4 @@ reCAPTCHA protection for letter downloads is disabled by default. Enable it in t
 
 ### PDF engine compatibility
 
-PDF generation and import support TCPDF 6.11+ and TCPDF 7. TCPDF 6 uses FPDI 2.x for PDF import; TCPDF 7 uses its native `tc-lib-pdf` importer because FPDI depends on the legacy TCPDF internals removed in version 7. TCPDF 7 also requires generated font data; after installing dependencies, run `php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php`.
+PDF generation and import use TCPDF 7 and `tc-lib-pdf` 8. Generate the required font data after installing dependencies by running `php vendor/tecnickcom/tc-lib-pdf-font/util/build_fonts.php` in the consuming application.

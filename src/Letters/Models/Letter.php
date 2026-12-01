@@ -30,15 +30,6 @@ class Letter extends BaseModel implements HasMedia
         return new DateTime();
     }
 
-    public function getMediaFilesystemDisk()
-    {
-        return null;
-    }
-
-    public function registerMediaCollections(MediaRepository $mediaRepository): void
-    {
-    }
-
     public function generateTable(): string
     {
         return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, 'letter_letters');

@@ -8,12 +8,16 @@ return [
     'letter-letters.labels.add' => 'Add letter',
     'letter-letters.labels.form' => 'Letter settings',
     'letter-letters.labels.upload' => 'Upload letter',
+
     'letter-letters.messages.dnx' => 'The letter does not exist',
     'letter-letters.messages.add' => 'Letter added',
     'letter-letters.messages.update' => 'Letter updated',
     'letter-letters.messages.delete' => 'Letter deleted',
     'letter-letters.messages.activate' => 'Letter activated',
     'letter-letters.messages.deactivate' => 'Letter deactivated',
+
     'letter-letters.messages.upload.no-event' => 'Error uploading letter: No recipient',
+    'letter-letters.messages.upload.no-file' => 'Error uploading letter: No file uploaded',
+
     'letter-letters.messages.explanation' => 'Recent recipients who used the <a href="#{url}">electronic letter generation service</a>',
 ];

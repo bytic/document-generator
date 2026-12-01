@@ -69,9 +69,7 @@ trait LetterTrait
      */
     public function hasFile()
     {
-        $file = $this->getFile();
-
-        return $file instanceof Media;
+        return $this->getFile() instanceof Media;
     }
 
     /**
@@ -289,16 +287,15 @@ trait LetterTrait
             }
 
             $fieldId = isset($definition['id']) ? (int)$definition['id'] : 0;
-            $field = $fieldId > 0 && isset($existingFields[$fieldId])
-                ? $existingFields[$fieldId]
-                : $manager->getNew();
+            $isExisting = $fieldId > 0 && isset($existingFields[$fieldId]);
+            $field = $isExisting ? $existingFields[$fieldId] : $manager->getNew();
 
-            if (!$fieldId || !isset($existingFields[$fieldId])) {
+            if (!$isExisting) {
                 $field->populateFromLetter($this);
             }
 
             $field->fillFromEditorData($definition);
-            if ($fieldId > 0 && isset($existingFields[$fieldId])) {
+            if ($isExisting) {
                 $field->save();
             } else {
                 $field->insert();
@@ -518,10 +515,7 @@ trait LetterTrait
     {
         $counters = [];
         foreach ($this->getLetterFields() as $field) {
-            if (!isset($counters[$field->field])) {
-                $counters[$field->field] = 0;
-            }
-            $counters[$field->field]++;
+            $counters[$field->field] = ($counters[$field->field] ?? 0) + 1;
         }
 
         return $counters;

@@ -8,6 +8,7 @@ return [
     'letter-letters.labels.add' => 'Adauga scrisoare',
     'letter-letters.labels.form' => 'Setari scrisoare',
     'letter-letters.labels.upload' => 'Incarca scrisoare',
+
     'letter-letters.messages.dnx' => 'Scrisoarea nu exista',
     'letter-letters.messages.add' => 'Scrisoare adaugata',
     'letter-letters.messages.update' => 'Scrisoare actualizata',
@@ -15,5 +16,6 @@ return [
     'letter-letters.messages.activate' => 'Scrisoare activata',
     'letter-letters.messages.deactivate' => 'Scrisoare dezactivata',
     'letter-letters.messages.upload.no-event' => 'Eroare la incarcarea scrisorii: Nu exista un destinatar',
+    'letter-letters.messages.upload.no-file' => 'Eroare la incarcarea scrisorii: Nu a fost incarcat niciun fisier',
     'letter-letters.messages.explanation' => 'Ultimii destinatari care au folosit serviciul de generare <a href="#{url}">a scrisorilor electronice</a>',
 ];

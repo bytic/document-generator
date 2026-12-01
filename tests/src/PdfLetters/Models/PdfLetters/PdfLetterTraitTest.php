@@ -21,6 +21,17 @@ use TCPDF;
  */
 class PdfLetterTraitTest extends AbstractTest
 {
+    public function testPdfBuilderLoadsDefaultAndTextFonts()
+    {
+        $pdf = Letter::newPdfBuilder('L');
+        self::assertInstanceOf(Tcpdf7::class, $pdf);
+        $pdf->AddPage();
+        $pdf->SetFont('freesans', '', 12);
+        $pdf->Write(0, 'Test');
+
+        self::assertStringStartsWith('%PDF-', $pdf->Output('output.pdf', 'S'));
+    }
+
     public function testUploadFromRequestValid()
     {
         do {

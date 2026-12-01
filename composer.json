@@ -52,7 +52,8 @@
     "bytic/google-recaptcha": "^1.0"
   },
   "suggest": {
-    "bytic/controllers": "^1.0|^2.0"
+    "bytic/controllers": "^1.0|^2.0",
+    "bytic/form": "^1.0|^2.0"
   },
   "config": {
     "allow-plugins": {

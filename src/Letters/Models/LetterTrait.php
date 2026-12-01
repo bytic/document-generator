@@ -13,6 +13,7 @@ use ByTIC\MediaLibrary\HasMedia\HasMediaTrait;
 use ByTIC\MediaLibrary\HasMedia\Interfaces\HasMedia;
 use ByTIC\MediaLibrary\Media\Media;
 use ByTIC\MediaLibrary\MediaRepository\MediaRepository;
+use ByTIC\Records\Behaviors\HasForms\HasFormsRecordTrait;
 use ByTIC\Records\Behaviors\HasSerializedOptions\HasSerializedOptionsRecordTrait;
 use DateTime;
 use Nip\Records\Record;
@@ -36,6 +37,7 @@ trait LetterTrait
 {
     use AbstractRecordTrait;
     use HasMediaTrait;
+    use HasFormsRecordTrait;
     use HasSerializedOptionsRecordTrait;
 
     /**

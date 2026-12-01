@@ -1,7 +1,9 @@
 <?php
+declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\Bundle\Admin\Controllers;
 
+use ByTIC\DocumentGenerator\Bundle\Admin\Forms\Letters\DetailsForm;
 use ByTIC\DocumentGenerator\Letters\Actions\Finder\GetLetterByParent;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\ImportFieldsFrom;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\UploadFromRequest;
@@ -56,6 +58,11 @@ trait LetterControllerTrait
                 'title' => DocumentGeneratorModels::letters()->getLabel('title'),
             ]
         );
+    }
+
+    protected function getModelFormClass($model, $action = null): string
+    {
+        return DetailsForm::class;
     }
 
     public function upload()

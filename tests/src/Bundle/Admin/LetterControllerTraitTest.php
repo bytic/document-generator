@@ -1,14 +1,23 @@
 <?php
+declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\Tests\Bundle\Admin;
 
 use ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterControllerTrait;
+use ByTIC\DocumentGenerator\Bundle\Admin\Forms\Letters\DetailsForm;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\Request;
 
 class LetterControllerTraitTest extends AbstractTest
 {
+    public function testDetailsFormClassIsSelected(): void
+    {
+        $controller = new EditorTestController(Request::create('/editor'), null);
+
+        self::assertSame(DetailsForm::class, $controller->detailsFormClass());
+    }
+
     public function testEditorDataAndSaveUseTheRequestLetter(): void
     {
         $letter = new EditorTestLetter();
@@ -49,6 +58,11 @@ class EditorTestController
     protected $letter;
     private $request;
     private $requestLetter;
+
+    public function detailsFormClass(): string
+    {
+        return $this->getModelFormClass($this->requestLetter);
+    }
 
     public function __construct(Request $request, $letter)
     {

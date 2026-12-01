@@ -9,6 +9,7 @@ use ByTIC\DocumentGenerator\LetterStats\Models\StatsTrait;
 use ByTIC\DocumentGenerator\Utility\DocumentGeneratorModels;
 use ByTIC\DocumentGenerator\Utility\PackageConfig;
 use ByTIC\MediaLibrary\HasMedia\HasMediaRecordsTrait;
+use ByTIC\Records\Behaviors\HasForms\HasFormsRecordsTrait;
 use Nip\Records\AbstractModels\RecordManager;
 use Nip\Records\Locator\ModelLocator;
 use Nip\Records\Traits\AbstractTrait\RecordsTrait as AbstractRecordsTrait;
@@ -23,6 +24,7 @@ trait LettersTrait
 {
     use AbstractRecordsTrait;
     use HasMediaRecordsTrait;
+    use HasFormsRecordsTrait;
 
     /**
      * @param string $type

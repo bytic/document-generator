@@ -47,7 +47,7 @@ $downloadDemoUrl = $downloadDemoUrl ?? '';
                     data-page="<?= (int)$page['number'] ?>"
                     style="width: 900px; height: <?= (($height / $width) * 900) ?>px;"
                 >
-                    <iframe src="<?= htmlspecialchars(($payload['pdfSource'] ?? '') . '#page=' . (int)$page['number'] . '&toolbar=0&navpanes=0&scrollbar=0', ENT_QUOTES, 'UTF-8') ?>"></iframe>
+                    <iframe title="PDF page <?= (int)$page['number'] ?>" data-pdf-fragment="<?= htmlspecialchars('#page=' . (int)$page['number'] . '&toolbar=0&navpanes=0&scrollbar=0', ENT_QUOTES, 'UTF-8') ?>"></iframe>
                     <div class="dg-pdf-editor__overlay"></div>
                 </section>
             <?php endforeach; ?>

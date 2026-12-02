@@ -273,6 +273,28 @@
             });
         }
 
+        // The PDF is loaded through a blob: URL instead of pointing the iframes at the server URL:
+        // the server may send X-Frame-Options: DENY, and huge data: URIs render blank in Chromium.
+        function loadPdfFrames() {
+            const frames = Array.from(root.querySelectorAll('iframe[data-pdf-fragment]'));
+            if (!frames.length || !state.pdfSource) return;
+
+            fetch(state.pdfSource, { credentials: 'same-origin' })
+                .then(function (response) {
+                    if (!response.ok) throw new Error('PDF request failed');
+                    return response.blob();
+                })
+                .then(function (blob) {
+                    const url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                    frames.forEach(function (frame) {
+                        frame.src = url + frame.getAttribute('data-pdf-fragment');
+                    });
+                })
+                .catch(function () {
+                    status.textContent = 'Unable to load the PDF preview.';
+                });
+        }
+
         function renderAll() {
             renderPageNav();
             renderPalette();
@@ -354,6 +376,7 @@
         });
 
         renderAll();
+        loadPdfFrames();
     }
 
     document.querySelectorAll('.dg-pdf-editor').forEach(boot);

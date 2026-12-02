@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const script = fs.readFileSync(path.join(__dirname, '../../resources/assets/js/letter-editor.js'), 'utf8');
 
-function setup(fetch) {
+function setup(fetch, options = {}) {
     function element() {
         return {
             listeners: {}, children: [], elements: [], dataset: {},
@@ -20,18 +20,20 @@ function setup(fetch) {
     ['payload', 'save', 'remove', 'pages-nav', 'fields-palette', 'pages', 'form', 'sidebar-header'].forEach(name => {
         nodes['.dg-pdf-editor__' + name] = element();
     });
-    nodes['.dg-pdf-editor__payload'].textContent = '{}';
+    nodes['.dg-pdf-editor__payload'].textContent = JSON.stringify(options.payload || {});
+    const frames = options.frames || [];
     const root = {
         dataset: { saveUrl: '/save' },
         querySelector(selector) { return nodes[selector] || null; },
-        querySelectorAll() { return []; }
+        querySelectorAll(selector) { return selector === 'iframe[data-pdf-fragment]' ? frames : []; }
     };
     const document = {
         querySelectorAll() { return [root]; },
         createElement: element,
         addEventListener() {}
     };
-    vm.runInNewContext(script, { document, fetch });
+    const URL = { createObjectURL: () => 'blob:pdf' };
+    vm.runInNewContext(script, { document, fetch, Blob, URL });
     return { button: nodes['.dg-pdf-editor__save'], status: nodes['.dg-pdf-editor__sidebar-header'].children[0] };
 }
 
@@ -61,4 +63,26 @@ test('invalid save responses do not display a success message', async () => {
     await new Promise(setImmediate);
     assert.equal(status.textContent, 'Failed to save layout.');
     assert.equal(button.disabled, false);
+});
+test('PDF preview frames load the PDF through a blob URL', async () => {
+    const requests = [];
+    const frame = { src: '', getAttribute: () => '#page=1&toolbar=0' };
+    const { status } = setup(async (url, init) => {
+        requests.push([url, init]);
+        return { ok: true, blob: async () => new Blob(['%PDF']) };
+    }, { payload: { pdfSource: '/letters/editor_pdf?id=16' }, frames: [frame] });
+    await new Promise(setImmediate);
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0][0], '/letters/editor_pdf?id=16');
+    assert.equal(requests[0][1].credentials, 'same-origin');
+    assert.equal(frame.src, 'blob:pdf#page=1&toolbar=0');
+    assert.equal(status.textContent, undefined);
+});
+
+test('PDF preview load errors are reported', async () => {
+    const frame = { src: '', getAttribute: () => '#page=1' };
+    const { status } = setup(async () => ({ ok: false }), { payload: { pdfSource: '/pdf' }, frames: [frame] });
+    await new Promise(setImmediate);
+    assert.equal(frame.src, '');
+    assert.equal(status.textContent, 'Unable to load the PDF preview.');
 });

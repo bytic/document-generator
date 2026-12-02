@@ -244,7 +244,8 @@ trait LetterTrait
             return '';
         }
 
-        return 'data:application/pdf;base64,' . base64_encode($file->read());
+        // Served via URL: large data: URIs (>2MB) render blank in Chromium's PDF viewer iframe.
+        return $this->compileURL('editorPdf');
     }
 
     public function getAvailableEditorFields(): array

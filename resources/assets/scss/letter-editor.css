@@ -184,7 +184,7 @@
 }
 
 .dg-pdf-editor__status {
-    margin-top: 10px;
+    flex-basis: 100%;
     font-size: 12px;
     color: #6b7280;
 }

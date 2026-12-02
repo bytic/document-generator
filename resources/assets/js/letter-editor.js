@@ -21,7 +21,12 @@
         const modalCloseButtons = root.querySelectorAll('.dg-pdf-editor__modal-close');
         const status = document.createElement('div');
         status.className = 'dg-pdf-editor__status';
-        root.querySelector('.dg-pdf-editor__sidebar').appendChild(status);
+        status.setAttribute('role', 'status');
+        root.querySelector('.dg-pdf-editor__sidebar-header').appendChild(status);
+
+        function clearSavedStatus() {
+            if (status.textContent === 'Layout saved.') status.textContent = '';
+        }
 
         function fieldKey(field, index) {
             return field.id || field._clientId || ('__new_' + index);
@@ -112,6 +117,7 @@
                             textTransform: ''
                         };
                         state.fields.push(next);
+                        clearSavedStatus();
                         state.selectedFieldId = fieldKey(next, state.fields.length - 1);
                         renderAll();
                     });
@@ -194,6 +200,7 @@
                 field.x = nextX;
                 field.y = nextY;
                 field.page = page.number;
+                clearSavedStatus();
 
                 node.style.left = ((nextX / page.width) * 100) + '%';
                 node.style.top = ((nextY / page.height) * 100) + '%';
@@ -271,7 +278,6 @@
             renderPalette();
             renderPages();
             renderForm();
-            status.textContent = '';
         }
 
         form.addEventListener('input', function (event) {
@@ -285,12 +291,14 @@
                 value = Number(value);
             }
             field[name] = value;
+            clearSavedStatus();
             renderPages();
             renderPalette();
         });
 
         removeButton.addEventListener('click', function () {
             if (!state.selectedFieldId) return;
+            clearSavedStatus();
             state.fields = state.fields.filter(function (field, index) {
                 return fieldKey(field, index) !== state.selectedFieldId;
             });
@@ -325,9 +333,13 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ fields: state.fields })
             })
-                .then(function (response) { return response.json(); })
                 .then(function (response) {
-                    state.fields = Array.isArray(response.fields) ? response.fields : state.fields;
+                    if (!response.ok) throw new Error('Save failed');
+                    return response.json();
+                })
+                .then(function (response) {
+                    if (!Array.isArray(response.fields)) throw new Error('Invalid save response');
+                    state.fields = response.fields;
                     state.availableFields = Array.isArray(response.availableFields) ? response.availableFields : state.availableFields;
                     state.selectedFieldId = state.fields[0] ? fieldKey(state.fields[0], 0) : null;
                     status.textContent = 'Layout saved.';

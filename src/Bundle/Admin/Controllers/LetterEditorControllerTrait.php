@@ -5,8 +5,9 @@ namespace ByTIC\DocumentGenerator\Bundle\Admin\Controllers;
 use ByTIC\DocumentGenerator\Letters\Models\Letter;
 use ByTIC\DocumentGenerator\Letters\Models\LetterTrait;
 use ByTIC\DocumentGenerator\Utility\PathsHelpers;
+use Nip\Http\Response\JsonResponse;
+use Nip\Http\Response\Response;
 use RuntimeException;
-use Symfony\Component\HttpFoundation\JsonResponse;
 
 trait LetterEditorControllerTrait
 {
@@ -43,6 +44,24 @@ trait LetterEditorControllerTrait
         return new JsonResponse($this->requireLetterEditorRecord()->getEditorPayload());
     }
 
+    public function editorPdf(): Response
+    {
+        $file = $this->requireLetterEditorRecord()->getFile();
+        if (!$file) {
+            throw new RuntimeException('No PDF file available for editor');
+        }
+
+        return new Response(
+            $file->read(),
+            Response::HTTP_OK,
+            [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="letter.pdf"',
+                'Cache-Control' => 'private, no-cache',
+            ]
+        );
+    }
+
     public function editorSave(): JsonResponse
     {
         $letter = $this->requireLetterEditorRecord();
@@ -59,12 +78,12 @@ trait LetterEditorControllerTrait
 
     protected function getLetterEditorDataUrl(): string
     {
-        return $this->getRequest()->getRequestUri();
+        return $this->requireLetterEditorRecord()->compileURL('editorData');
     }
 
     protected function getLetterEditorSaveUrl(): string
     {
-        return $this->getRequest()->getRequestUri();
+        return $this->requireLetterEditorRecord()->compileURL('editorSave');
     }
 
     protected function getLetterEditorRequestPayload(): array

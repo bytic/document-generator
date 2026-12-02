@@ -15,10 +15,6 @@ class Letter extends BaseModel implements HasMedia
 {
     use LetterTrait;
 
-    public function getItemsManager()
-    {
-        return $this->getManager() instanceof Letters ? $this->getManager() : Letters::instance();
-    }
 
     public function getModelExample()
     {

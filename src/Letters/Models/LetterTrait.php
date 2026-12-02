@@ -16,6 +16,8 @@ use ByTIC\MediaLibrary\MediaRepository\MediaRepository;
 use ByTIC\Records\Behaviors\HasForms\HasFormsRecordTrait;
 use ByTIC\Records\Behaviors\HasSerializedOptions\HasSerializedOptionsRecordTrait;
 use DateTime;
+use Nip\Records\AbstractModels\RecordManager;
+use Nip\Records\Locator\ModelLocator;
 use Nip\Records\Record;
 use Nip\Records\Traits\AbstractTrait\RecordTrait as AbstractRecordTrait;
 use setasign\Fpdi;
@@ -452,10 +454,10 @@ trait LetterTrait
         return UploadFromRequest::for($this)->withUploadedFile($uploadedFile)->handle();
     }
 
-    /**
-     * @return AbstractRecordTrait
-     */
-    abstract public function getItemsManager();
+    public function getItemsManager(): RecordManager
+    {
+        return ModelLocator::get($this->type);
+    }
 
     /**
      * @return AbstractRecordTrait

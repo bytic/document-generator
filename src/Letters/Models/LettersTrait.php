@@ -68,7 +68,10 @@ trait LettersTrait
 
     protected function initLetterFieldsRelation()
     {
-        $this->hasMany('LetterFields', $this->getLetterFieldsRelationParams());
+        $this->hasMany('LetterFields', [
+            'class' => DocumentGeneratorModels::letterFieldsClass(),
+            'fk' => $this->getPrimaryFK(),
+        ]);
     }
 
     protected function initDownloadsRelation()
@@ -88,20 +91,12 @@ trait LettersTrait
     }
 
     /**
-     * @return array
-     */
-    protected function getLetterFieldsRelationParams()
-    {
-        return [
-            'class' => DocumentGeneratorModels::letterFieldsClass(),
-            'fk' => $this->getPrimaryFK(),
-        ];
-    }
-
-    /**
      * @return string
      */
-    abstract public function getPrimaryFK();
+    public function getPrimaryFK(): string
+    {
+        return 'id_letter';
+    }
 
     public function getPrimaryKey(): string
     {

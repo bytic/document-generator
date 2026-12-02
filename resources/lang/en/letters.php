@@ -12,6 +12,7 @@ return [
     'letter-letters.messages.dnx' => 'The letter does not exist',
     'letter-letters.messages.add' => 'Letter added',
     'letter-letters.messages.update' => 'Letter updated',
+    'letter-letters.messages.edit' => 'Letter edited',
     'letter-letters.messages.delete' => 'Letter deleted',
     'letter-letters.messages.activate' => 'Letter activated',
     'letter-letters.messages.deactivate' => 'Letter deactivated',

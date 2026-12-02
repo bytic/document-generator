@@ -50,7 +50,7 @@ trait LetterControllerTrait
 
         parent::view();
 
-        $this->forms['letter'] = $letter->getForm();
+        $this->forms['letter'] = $this->getModelForm($letter);
         $this->payload()->with(
             [
                 'letter_fields' => $letter->getLetterFields(),
@@ -288,7 +288,7 @@ trait LetterControllerTrait
     protected function afterActionLetter(): void
     {
         $this->payload()->with([
-            'letter_parent' => $this->parent,
+            'letter_parent' => $this->getParent(),
             'letter_type' => $this->letterType,
         ]);
     }

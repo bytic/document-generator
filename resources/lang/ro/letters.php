@@ -12,6 +12,7 @@ return [
     'letter-letters.messages.dnx' => 'Scrisoarea nu exista',
     'letter-letters.messages.add' => 'Scrisoare adaugata',
     'letter-letters.messages.update' => 'Scrisoare actualizata',
+    'letter-letters.messages.edit' => 'Scrisoare actualizata',
     'letter-letters.messages.delete' => 'Scrisoare stearsa',
     'letter-letters.messages.activate' => 'Scrisoare activata',
     'letter-letters.messages.deactivate' => 'Scrisoare dezactivata',

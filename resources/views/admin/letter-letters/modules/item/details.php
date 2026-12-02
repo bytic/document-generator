@@ -5,8 +5,8 @@
         <tr>
             <td class="name">PARENT:</td>
             <td class="value">
-                <a href="<?= $this->_parent->getURL(); ?>">
-                    <?= $this->_parent->getName(); ?>
+                <a href="<?= $this->letter_parent->getURL(); ?>">
+                    <?= $this->letter_parent->getName(); ?>
                 </a>
             </td>
         </tr>

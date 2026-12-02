@@ -107,7 +107,7 @@ trait FieldTrait
      */
     public function hasColor()
     {
-        return substr_count($this->color, ',') == 2;
+        return $this->getColorArray() !== null;
     }
 
     /**
@@ -115,11 +115,25 @@ trait FieldTrait
      */
     public function getColorArray()
     {
-        if ($this->hasColor()) {
-            list($red, $green, $blue) = explode(',', $this->color);
-            if ($red && $green && $blue) {
-                return [intval($red), intval($green), intval($blue)];
-            }
+        $color = trim((string)$this->color);
+        if ($color === '') {
+            return null;
+        }
+
+        if (preg_match('/^#?([a-f0-9]{6})$/i', $color, $matches)) {
+            return [
+                hexdec(substr($matches[1], 0, 2)),
+                hexdec(substr($matches[1], 2, 2)),
+                hexdec(substr($matches[1], 4, 2)),
+            ];
+        }
+
+        if (preg_match('/^\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*$/', $color, $matches)) {
+            return [
+                min(255, (int)$matches[1]),
+                min(255, (int)$matches[2]),
+                min(255, (int)$matches[3]),
+            ];
         }
 
         return null;

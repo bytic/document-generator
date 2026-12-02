@@ -41,6 +41,29 @@ class FieldTraitTest extends AbstractTest
         self::assertSame('uppercase', $editorData['textTransform']);
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('colorArrayProvider')]
+    public function testGetColorArray($color, $expected)
+    {
+        $field = $this->newFieldRecord();
+        $field->color = $color;
+
+        self::assertSame($expected, $field->getColorArray());
+    }
+
+    public static function colorArrayProvider(): array
+    {
+        return [
+            'rgb with zero components' => ['255,0,0', [255, 0, 0]],
+            'black' => ['0,0,0', [0, 0, 0]],
+            'rgb with spaces' => ['84, 40, 140', [84, 40, 140]],
+            'hex' => ['#6AB04C', [106, 176, 76]],
+            'out of range clamps' => ['300,0,0', [255, 0, 0]],
+            'empty' => ['', null],
+            'null' => [null, null],
+            'invalid' => ['red', null],
+        ];
+    }
+
     private function newFieldRecord(): FieldRecord
     {
         return new class() extends FieldRecord {

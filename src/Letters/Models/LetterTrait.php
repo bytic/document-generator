@@ -105,13 +105,13 @@ trait LetterTrait
         $this->getFiles()->delete();
     }
 
-    public function downloadExample()
+    public function downloadExample($modelExample = null)
     {
-        $result = $this->getModelExample();
+        $model = $modelExample ?: $this->getModelExample();
         /** @noinspection PhpUndefinedFieldInspection */
-        $result->demo = true;
+        $model->demo = true;
 
-        $this->download($result);
+        $this->download($model);
     }
 
     /**

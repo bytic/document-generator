@@ -99,17 +99,21 @@ trait LetterControllerTrait
         $this->flashRedirectLetter($parent, $result, 'error');
     }
 
-    public function downloadExample()
+    public function downloadExample(): void
     {
         $letter = $this->getModelFromRequest();
         $item = $letter->getItem();
 
         if ($letter->hasFile()) {
-            $letter->downloadExample();
+            $letter->downloadExample($this->getDownloadExampleModel());
             return;
         }
 
         $this->flashRedirectLetter($item, $this->getModelManager()->getMessage('no-file'), 'error');
+    }
+    protected function getDownloadExampleModel()
+    {
+        return null;
     }
 
     public function downloadBlank()

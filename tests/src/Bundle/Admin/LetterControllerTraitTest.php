@@ -6,6 +6,8 @@ namespace ByTIC\DocumentGenerator\Tests\Bundle\Admin;
 use ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterControllerTrait;
 use ByTIC\DocumentGenerator\Bundle\Admin\Controllers\LetterEditorControllerTrait;
 use ByTIC\DocumentGenerator\Bundle\Admin\Forms\Letters\DetailsForm;
+use ByTIC\DocumentGenerator\Letters\Models\Letter;
+use ByTIC\DocumentGenerator\Letters\Models\LetterTrait;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
 use Nip\Controllers\Traits\ActionCallTrait;
 use Nip\Http\Response\ResponseAwareTrait;
@@ -152,6 +154,9 @@ class EditorTestController
         return $this->request;
     }
 
+    /**
+     * @return Letter|LetterTrait
+     */
     public function getModelFromRequest()
     {
         return $this->requestLetter;

@@ -6,6 +6,7 @@ declare(strict_types=1);
 /** @var string $dataUrl */
 /** @var string $downloadDemoUrl */
 
+use ByTIC\DocumentGenerator\LetterFields\Models\Attributes\TextTransform;
 use ByTIC\DocumentGenerator\Utility\ViewUtility;
 
 $this->Stylesheets()->addRaw(ViewUtility::loadAssetContent('/scss/letter-editor.css'));
@@ -62,23 +63,51 @@ $downloadDemoUrl = $downloadDemoUrl ?? '';
                 <button type="button" class="dg-pdf-editor__modal-close" aria-label="Close">×</button>
             </div>
             <form class="dg-pdf-editor__form">
-                <label><span>Field</span><input type="text" name="field" readonly></label>
-                <label><span>Page</span><input type="number" min="1" name="page"></label>
-                <label><span>X</span><input type="number" step="0.01" name="x"></label>
-                <label><span>Y</span><input type="number" step="0.01" name="y"></label>
-                <label><span>Size</span><input type="number" min="1" name="size"></label>
-                <label><span>Align</span>
-                    <select name="align">
-                        <option value="left">Left</option>
-                        <option value="center">Center</option>
-                        <option value="right">Right</option>
-                    </select>
-                </label>
-                <label><span>Color</span><input type="color" name="color"></label>
-                <label><span>Transform</span><input type="text" name="textTransform"></label>
-                <div class="dg-pdf-editor__form-actions">
-                    <button type="button" class="dg-pdf-editor__remove">Remove field</button>
-                    <button type="button" class="dg-pdf-editor__modal-close">Done</button>
+                <div class="row">
+                    <div class="col-8 mb-2">
+                        <label class="form-label mb-1" for="dg-field-name">Field</label>
+                        <input type="text" class="form-control form-control-sm" id="dg-field-name" name="field" readonly>
+                    </div>
+                    <div class="col-4 mb-2">
+                        <label class="form-label mb-1" for="dg-field-page">Page</label>
+                        <input type="number" class="form-control form-control-sm" id="dg-field-page" min="1" name="page">
+                    </div>
+                    <div class="col-6 mb-2">
+                        <label class="form-label mb-1" for="dg-field-x">X</label>
+                        <input type="number" class="form-control form-control-sm" id="dg-field-x" step="0.01" name="x">
+                    </div>
+                    <div class="col-6 mb-2">
+                        <label class="form-label mb-1" for="dg-field-y">Y</label>
+                        <input type="number" class="form-control form-control-sm" id="dg-field-y" step="0.01" name="y">
+                    </div>
+                    <div class="col-4 mb-2">
+                        <label class="form-label mb-1" for="dg-field-size">Size</label>
+                        <input type="number" class="form-control form-control-sm" id="dg-field-size" min="1" name="size">
+                    </div>
+                    <div class="col-5 mb-2">
+                        <label class="form-label mb-1" for="dg-field-align">Align</label>
+                        <select class="form-control form-control-sm form-select form-select-sm" id="dg-field-align" name="align">
+                            <option value="left">Left</option>
+                            <option value="center">Center</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+                    <div class="col-3 mb-2">
+                        <label class="form-label mb-1" for="dg-field-color">Color</label>
+                        <input type="color" class="form-control form-control-sm form-control-color w-100" id="dg-field-color" name="color">
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label mb-1" for="dg-field-transform">Transform</label>
+                        <select class="form-control form-control-sm form-select form-select-sm" id="dg-field-transform" name="textTransform">
+                            <?php foreach (TextTransform::OPTIONS as $transformOption) : ?>
+                                <option value="<?= htmlspecialchars($transformOption, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars(ucfirst($transformOption), ENT_QUOTES, 'UTF-8') ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+                <div class="dg-pdf-editor__form-actions d-flex justify-content-between border-top pt-3">
+                    <button type="button" class="btn btn-outline-danger btn-sm dg-pdf-editor__remove">Remove field</button>
+                    <button type="button" class="btn btn-primary btn-sm dg-pdf-editor__modal-close">Done</button>
                 </div>
             </form>
         </div>

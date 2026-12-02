@@ -114,7 +114,7 @@
                             size: 12,
                             align: 'left',
                             color: '0,0,0',
-                            textTransform: ''
+                            textTransform: 'none'
                         };
                         state.fields.push(next);
                         clearSavedStatus();
@@ -270,6 +270,10 @@
                     return;
                 }
                 element.value = field[element.name] == null ? '' : field[element.name];
+                // Empty/unknown values (e.g. textTransform '') fall back to the first option.
+                if (element.tagName === 'SELECT' && element.selectedIndex === -1) {
+                    element.selectedIndex = 0;
+                }
             });
         }
 

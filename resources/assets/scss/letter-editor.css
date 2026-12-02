@@ -16,7 +16,6 @@
 }
 
 .dg-pdf-editor__sidebar-header,
-.dg-pdf-editor__form-actions,
 .dg-pdf-editor__pages-nav {
     display: flex;
     gap: 10px;
@@ -46,9 +45,8 @@
 .dg-pdf-editor__pages-nav button,
 .dg-pdf-editor__save,
 .dg-pdf-editor__download-demo,
-.dg-pdf-editor__remove,
 .dg-pdf-editor__palette-item button,
-.dg-pdf-editor__modal-close {
+.dg-pdf-editor__modal-header .dg-pdf-editor__modal-close {
     cursor: pointer;
     border: 1px solid #cbd5e1;
     background: #fff;

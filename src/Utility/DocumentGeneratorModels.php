@@ -36,6 +36,11 @@ class DocumentGeneratorModels extends ModelFinder
         return static::getModelsClass(self::LETTERS, Letters::class);
     }
 
+    public static function lettersTable(): string
+    {
+        return static::getTable(self::LETTERS, Letters::TABLE);
+    }
+
     /**
      * @return RecordManager|LetterFields
      */
@@ -47,6 +52,11 @@ class DocumentGeneratorModels extends ModelFinder
     public static function letterFieldsClass(): string
     {
         return static::getModelsClass(self::LETTER_FIELDS, LetterFields::class);
+    }
+
+    public static function letterFieldsTable(): string
+    {
+        return static::getTable(self::LETTER_FIELDS, LetterFields::TABLE);
     }
 
     /**
@@ -62,6 +72,11 @@ class DocumentGeneratorModels extends ModelFinder
         return static::getModelsClass(self::LETTER_DOWNLOADS, LetterDownloads::class);
     }
 
+    public static function letterDownloadsTable(): string
+    {
+        return static::getTable(self::LETTER_DOWNLOADS, LetterDownloads::TABLE);
+    }
+
     /**
      * @return RecordManager|LetterStats
      */
@@ -75,12 +90,27 @@ class DocumentGeneratorModels extends ModelFinder
         return static::getModelsClass(self::LETTER_STATS, LetterStats::class);
     }
 
+    public static function letterStatsTable(): string
+    {
+        return static::getTable(self::LETTER_STATS, LetterStats::TABLE);
+    }
+
     /**
      * @return RecordManager|LetterIssuers
      */
     public static function letterIssuers(): RecordManager
     {
         return static::getModels(self::LETTER_ISSUERS, LetterIssuers::class);
+    }
+
+    public static function letterIssuersClass(): string
+    {
+        return static::getModelsClass(self::LETTER_ISSUERS, LetterIssuers::class);
+    }
+
+    public static function letterIssuersTable(): string
+    {
+        return static::getTable(self::LETTER_ISSUERS, LetterIssuers::TABLE);
     }
 
     /**

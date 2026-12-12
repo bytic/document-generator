@@ -17,6 +17,6 @@ class LetterIssuer extends BaseModel
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_ISSUERS, 'letter_issuers');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_ISSUERS, LetterIssuers::TABLE);
     }
 }

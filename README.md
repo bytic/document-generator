@@ -11,6 +11,12 @@
 [![StyleCI](https://styleci.io/repos/87421067/shield?branch=master)](https://styleci.io/repos/87421067)
 [![Total Downloads](https://img.shields.io/packagist/dt/bytic/document-generator.svg?style=flat-square)](https://packagist.org/packages/bytic/document-generator)
 
+### Models
+
+Each model manager exposes `TABLE` and `CONTROLLER` constants for its default table and controller names. `DocumentGeneratorModels` provides manager, class, and table accessors such as `letters()`, `lettersClass()`, and `lettersTable()`, honoring the `models` and `tables` configuration mappings.
+
+The fields, downloads, stats, and issuers managers use hyphenated controller names (for example, `letter-fields`); their default table names remain underscore-separated.
+
 ### Field type discovery
 
 Field types are discovered recursively from the folders configured under `fields.discovery.paths` in `config/document-generator.php`. Each entry must provide a PSR-4 namespace and its matching folder path; discovered classes must be autoloadable and extend `ByTIC\DocumentGenerator\LetterFieldsTypes\Types\AbstractType`.
@@ -42,7 +48,7 @@ The frontend letter controller trait provides a `download()` action before `gene
 
 The generation URL preserves the current query parameters and updates `type` and `id_item` from the resolved recipient. Override `getGenerationUrl()`, `getLetterRecipientQuery()`, or `getRecipientReturnUrl()` in the consuming controller when an application uses custom routes or recipient identifiers. The shared template is `DocumentGenerator/letter_downloads/download`; override `getDownloadViewPath()` or the `downloadHtmlResponse()` response method to customize the page.
 
-English and Romanian package catalogs are registered from `resources/lang` by `DocumentGeneratorProvider`. Translation files are split by controller root: `letters.php`, `letter-fields.php`, and `letter-downloads.php`; each file keeps its full root-prefixed translation keys.
+English and Romanian package catalogs are registered from `resources/lang` by `DocumentGeneratorProvider`. Translation files are named after each model's controller root (for example, `letter-letters.php` and `letter-fields.php`); each file keeps its full root-prefixed translation keys.
 
 reCAPTCHA protection for letter downloads is disabled by default. Enable it in the application configuration with `document-generator.recaptcha.enabled` (or set `'recaptcha' => ['enabled' => true]` in `config/document-generator.php`); when enabled, users must complete the widget before the letter is generated. The Google integration is provided by `bytic/google-recaptcha`, which this package declares as a development dependency. Applications that enable reCAPTCHA in production must also install it with `composer require bytic/google-recaptcha` and configure `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET_KEY`; a missing verifier or unsuccessful response blocks generation.
 

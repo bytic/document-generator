@@ -12,6 +12,9 @@ use Nip\Utility\Traits\SingletonTrait;
 
 class LetterStats extends BaseManager
 {
+    public const TABLE = 'letter_stats';
+    public const CONTROLLER = 'letter-stats';
+
     use StatsTrait;
     use SingletonTrait;
 
@@ -22,6 +25,6 @@ class LetterStats extends BaseManager
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_STATS, 'letter_stats');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_STATS, static::TABLE);
     }
 }

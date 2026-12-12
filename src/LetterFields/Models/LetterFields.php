@@ -15,6 +15,9 @@ use Nip\Utility\Traits\SingletonTrait;
  */
 class LetterFields extends BaseManager
 {
+    public const TABLE = 'letter_fields';
+    public const CONTROLLER = 'letter-fields';
+
     use FieldsTrait;
     use SingletonTrait;
 
@@ -25,7 +28,7 @@ class LetterFields extends BaseManager
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_FIELDS, 'letter_fields');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_FIELDS, static::TABLE);
     }
 
     public function getLetterManager()

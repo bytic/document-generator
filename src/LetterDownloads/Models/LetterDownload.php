@@ -23,6 +23,6 @@ class LetterDownload extends BaseModel
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_DOWNLOADS, 'letter_downloads');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_DOWNLOADS, LetterDownloads::TABLE);
     }
 }

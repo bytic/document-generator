@@ -11,6 +11,9 @@ use Nip\Utility\Traits\SingletonTrait;
 
 class LetterIssuers extends BaseManager
 {
+    public const TABLE = 'letter_issuers';
+    public const CONTROLLER = 'letter-issuers';
+
     use SingletonTrait;
 
     public function getPrimaryKey(): string
@@ -20,6 +23,6 @@ class LetterIssuers extends BaseManager
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_ISSUERS, 'letter_issuers');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_ISSUERS, static::TABLE);
     }
 }

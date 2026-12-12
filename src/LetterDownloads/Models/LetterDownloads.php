@@ -15,6 +15,9 @@ use Nip\Utility\Traits\SingletonTrait;
  */
 class LetterDownloads extends BaseManager
 {
+    public const TABLE = 'letter_downloads';
+    public const CONTROLLER = 'letter-downloads';
+
     use DownloadsTrait;
     use SingletonTrait;
 
@@ -25,6 +28,6 @@ class LetterDownloads extends BaseManager
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_DOWNLOADS, 'letter_downloads');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_DOWNLOADS, static::TABLE);
     }
 }

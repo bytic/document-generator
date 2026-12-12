@@ -11,6 +11,12 @@
 [![StyleCI](https://styleci.io/repos/87421067/shield?branch=master)](https://styleci.io/repos/87421067)
 [![Total Downloads](https://img.shields.io/packagist/dt/bytic/document-generator.svg?style=flat-square)](https://packagist.org/packages/bytic/document-generator)
 
+### Models
+
+Each model manager exposes `TABLE` and `CONTROLLER` constants for its default table and controller names. `DocumentGeneratorModels` provides manager, class, and table accessors such as `letters()`, `lettersClass()`, and `lettersTable()`, honoring the `models` and `tables` configuration mappings.
+
+The fields, downloads, stats, and issuers managers use hyphenated controller names (for example, `letter-fields`); their default table names remain underscore-separated.
+
 ### Field type discovery
 
 Field types are discovered recursively from the folders configured under `fields.discovery.paths` in `config/document-generator.php`. Each entry must provide a PSR-4 namespace and its matching folder path; discovered classes must be autoloadable and extend `ByTIC\DocumentGenerator\LetterFieldsTypes\Types\AbstractType`.

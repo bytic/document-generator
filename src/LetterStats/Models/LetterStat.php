@@ -21,6 +21,6 @@ class LetterStat extends BaseModel
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_STATS, 'letter_stats');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_STATS, LetterStats::TABLE);
     }
 }

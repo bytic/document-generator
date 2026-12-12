@@ -25,6 +25,6 @@ class LetterField extends BaseModel
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_FIELDS, 'letter_fields');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTER_FIELDS, LetterFields::TABLE);
     }
 }

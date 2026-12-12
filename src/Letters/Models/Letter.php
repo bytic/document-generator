@@ -28,6 +28,6 @@ class Letter extends BaseModel implements HasMedia
 
     public function generateTable(): string
     {
-        return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, 'letter_letters');
+        return PackageConfig::tableName(DocumentGeneratorModels::LETTERS, Letters::TABLE);
     }
 }

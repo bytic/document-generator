@@ -7,6 +7,8 @@ use ByTIC\DocumentGenerator\Helpers;
 use ByTIC\DocumentGenerator\LetterDownloads\Models\DownloadsTrait;
 use ByTIC\DocumentGenerator\LetterFields\Models\FieldTrait;
 use ByTIC\DocumentGenerator\Letters\Actions\Manage\UploadFromRequest;
+use ByTIC\DocumentGenerator\Letters\Dto\Format;
+use ByTIC\DocumentGenerator\Letters\Dto\Orientation;
 use ByTIC\DocumentGenerator\PdfWriter\DrawGuidelines;
 use ByTIC\DocumentGenerator\PdfWriter\Tcpdf7;
 use ByTIC\MediaLibrary\HasMedia\HasMediaTrait;
@@ -32,8 +34,8 @@ use TCPDF;
  *
  * @property int $id_item
  * @property string $type
- * @property string $orientation
- * @property string $format
+ * @property string|null $orientation
+ * @property string|null $format
  */
 trait LetterTrait
 {
@@ -41,6 +43,36 @@ trait LetterTrait
     use HasMediaTrait;
     use HasFormsRecordTrait;
     use HasSerializedOptionsRecordTrait;
+
+    public function getOrientation(): Orientation
+    {
+        return Orientation::normalize($this->orientation);
+    }
+
+    public function setOrientation(Orientation|string|null $orientation): void
+    {
+        $this->orientation = Orientation::normalize($orientation)->value;
+    }
+
+    public function getPdfOrientation(): string
+    {
+        return $this->getOrientation()->pdfValue();
+    }
+
+    public function getFormat(): Format
+    {
+        return Format::normalize($this->format);
+    }
+
+    public function setFormat(Format|string|null $format): void
+    {
+        $this->format = Format::normalize($format)->value;
+    }
+
+    public function getPdfFormat(): string
+    {
+        return $this->getFormat()->pdfValue();
+    }
 
     /**
      * @return string
@@ -331,7 +363,9 @@ trait LetterTrait
      */
     public function generateNewPdfObj()
     {
-        $pdf = static::newPdfBuilder('L');
+        $orientation = $this->getPdfOrientation();
+        $format = $this->getPdfFormat();
+        $pdf = static::newPdfBuilder($orientation);
 
         $mediaFile = $this->getFile();
         $source = $this->getPdfSource($mediaFile);
@@ -346,7 +380,7 @@ trait LetterTrait
             for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
                 $tplidx = $pdf->importPage($pageNo, '/MediaBox');
 
-                $pdf->AddPage(ucfirst($this->orientation), $this->format);
+                $pdf->AddPage($orientation, $format);
                 $pdf->useTemplate($tplidx);
                 $pdf->endPage();
             }

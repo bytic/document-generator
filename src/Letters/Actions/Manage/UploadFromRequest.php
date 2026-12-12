@@ -76,7 +76,7 @@ class UploadFromRequest extends Action
 
         $pdf = null;
         try {
-            $pdf = Letter::newPdfBuilder('L');
+            $pdf = Letter::newPdfBuilder($this->getSubject()->getPdfOrientation());
             $pdf->setSourceFile($path);
 
             return true;

@@ -2,6 +2,8 @@
 
 namespace ByTIC\DocumentGenerator\Tests\Letters\Models\Letters;
 
+use ByTIC\DocumentGenerator\Letters\Dto\Format;
+use ByTIC\DocumentGenerator\Letters\Dto\Orientation;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
 use ByTIC\DocumentGenerator\Tests\Fixtures\Models\MediaRecords\MediaRecord;
 use ByTIC\DocumentGenerator\Tests\Fixtures\Models\Letters\Letter;
@@ -23,7 +25,7 @@ class PdfLetterTraitTest extends AbstractTest
 {
     public function testPdfBuilderLoadsDefaultAndTextFonts()
     {
-        $pdf = Letter::newPdfBuilder('L');
+        $pdf = Letter::newPdfBuilder(Orientation::Landscape->pdfValue());
         self::assertInstanceOf(Tcpdf7::class, $pdf);
         $pdf->AddPage();
         $pdf->SetFont('freesans', '', 12);
@@ -107,6 +109,46 @@ class PdfLetterTraitTest extends AbstractTest
         parent::assertSame('INVALID_PDF_CONTENT_ERROR', $response);
     }
 
+    public function testLetterOrientation(): void
+    {
+        $letter = new Letter();
+        self::assertSame('L', $letter->getPdfOrientation());
+
+        $letter->setOrientation('P');
+        self::assertSame(Orientation::Portrait, $letter->getOrientation());
+        self::assertSame('p', $letter->orientation);
+        self::assertSame('P', $letter->getPdfOrientation());
+
+        $letter->setOrientation(null);
+        self::assertSame(Orientation::Landscape, $letter->getOrientation());
+
+        $letter->setOrientation(Orientation::Portrait);
+        self::assertSame('p', $letter->orientation);
+
+        $letter->orientation = 'invalid';
+        self::assertSame(Orientation::Landscape, $letter->getOrientation());
+    }
+
+    public function testLetterFormat(): void
+    {
+        $letter = new Letter();
+        self::assertSame(Format::A4, $letter->getFormat());
+
+        $letter->setFormat(' a3 ');
+        self::assertSame(Format::A3, $letter->getFormat());
+        self::assertSame('A3', $letter->format);
+        self::assertSame('A3', $letter->getPdfFormat());
+
+        $letter->setFormat(null);
+        self::assertSame('A4', $letter->format);
+
+        $letter->setFormat(Format::A3);
+        self::assertSame('A3', $letter->format);
+
+        $letter->format = 'invalid';
+        self::assertSame(Format::A4, $letter->getFormat());
+    }
+
     public function testGenerateNewPdfObj()
     {
         $letter = new class() extends Letter {
@@ -118,8 +160,8 @@ class PdfLetterTraitTest extends AbstractTest
             }
         };
         $letter->id = 99;
-        $letter->orientation = 'L';
-        $letter->format = 'A4';
+        $letter->orientation = null;
+        $letter->format = null;
 
         $mediaFile = new Media();
         $mediaFile->setFile(new File($letter->getMediaFilesystemDisk(), '/files/file.pdf'));
@@ -177,8 +219,8 @@ class PdfLetterTraitTest extends AbstractTest
 
         $letter->setManager(Letters::instance());
         $letter->id = 99;
-        $letter->orientation = 'L';
-        $letter->format = 'A4';
+        $letter->setOrientation(Orientation::Landscape);
+        $letter->setFormat(Format::A4);
 
         $mediaFile = new Media();
         $mediaFile->setFile(new File($letter->getMediaFilesystemDisk(), '/files/file.pdf'));

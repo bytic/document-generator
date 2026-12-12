@@ -161,7 +161,7 @@
                     node.style.left = ((field.x / page.width) * 100) + '%';
                     node.style.top = ((field.y / page.height) * 100) + '%';
                     node.style.color = normalizeColor(field.color);
-                    node.style.fontSize = (field.size || 12) + 'px';
+                    applyPdfMetrics(node, overlay, page, field);
                     node.dataset.key = fieldKey(field, index);
                     node.addEventListener('click', function () {
                         state.selectedFieldId = node.dataset.key;
@@ -171,6 +171,23 @@
                     overlay.appendChild(node);
                 });
             });
+        }
+
+        // Mirror TCPDF's Text(x, y): (x, y) is the top-left corner of a text cell (shifted left by
+        // half / full text width for center / right alignment, see PdfHelper::pdfXPosition), the
+        // cell is fontSize * K_CELL_HEIGHT_RATIO high and the text starts after the default
+        // horizontal cell padding. Page dimensions are in mm, the font size is in pt.
+        const PT_TO_MM = 25.4 / 72;
+        const PDF_CELL_PADDING_X = 1; // mm, TCPDF default (10mm margin / 10)
+        const PDF_CELL_HEIGHT_RATIO = 1.25;
+
+        function applyPdfMetrics(node, overlay, page, field) {
+            const pxPerUnit = (overlay.clientWidth || 900) / (page.width || 1);
+            node.style.fontSize = ((field.size || 12) * PT_TO_MM * pxPerUnit) + 'px';
+            node.style.lineHeight = String(PDF_CELL_HEIGHT_RATIO);
+            node.style.marginLeft = (PDF_CELL_PADDING_X * pxPerUnit) + 'px';
+            const shift = field.align === 'center' ? '-50%' : (field.align === 'right' ? '-100%' : '0');
+            node.style.transform = 'translateX(' + shift + ')';
         }
 
         function openModal() {
@@ -189,11 +206,14 @@
         function bindDragging(node, overlay, page, field) {
             let dragging = false;
             let scheduledUpdate = null;
+            // Distance between the pointer and the field anchor, so grabbing doesn't make it jump.
+            let grabOffsetX = 0;
+            let grabOffsetY = 0;
 
             function applyFieldPosition(event) {
                 const rect = overlay.getBoundingClientRect();
-                const x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
-                const y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+                const x = Math.max(0, Math.min(rect.width, event.clientX - grabOffsetX - rect.left));
+                const y = Math.max(0, Math.min(rect.height, event.clientY - grabOffsetY - rect.top));
                 const nextX = Number(((x / rect.width) * page.width).toFixed(2));
                 const nextY = Number(((y / rect.height) * page.height).toFixed(2));
 
@@ -228,6 +248,10 @@
                     renderPages();
                     renderForm();
                 }
+
+                const rect = overlay.getBoundingClientRect();
+                grabOffsetX = event.clientX - (rect.left + (field.x / page.width) * rect.width);
+                grabOffsetY = event.clientY - (rect.top + (field.y / page.height) * rect.height);
 
                 dragging = true;
                 event.preventDefault();
@@ -378,6 +402,9 @@
                     saveButton.disabled = false;
                 });
         });
+
+        // Field font sizes depend on the rendered page width.
+        if (typeof window !== 'undefined') window.addEventListener('resize', renderPages);
 
         renderAll();
         loadPdfFrames();

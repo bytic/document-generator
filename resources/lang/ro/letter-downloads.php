@@ -22,6 +22,7 @@ return [
     'letter-downloads.labels.stats.print_duration.measure' => 'de minute',
     'letter-downloads.labels.loading.title' => 'Se pregateste scrisoarea',
     'letter-downloads.labels.loading.countdown' => 'Descarcarea va incepe in',
+    'letter-downloads.labels.loading.starting' => 'Se inițiază descărcarea…',
     'letter-downloads.labels.loading.seconds' => 'secunde',
     'letter-downloads.labels.loading.download_now' => 'Descarca acum',
     'letter-downloads.labels.loading.return' => 'Revino la pagina anterioara',

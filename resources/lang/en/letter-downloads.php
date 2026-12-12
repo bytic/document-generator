@@ -22,6 +22,7 @@ return [
     'letter-downloads.labels.stats.print_duration.measure' => 'minutes',
     'letter-downloads.labels.loading.title' => 'Preparing your letter',
     'letter-downloads.labels.loading.countdown' => 'Your download will start in',
+    'letter-downloads.labels.loading.starting' => 'Starting your download…',
     'letter-downloads.labels.loading.seconds' => 'seconds',
     'letter-downloads.labels.loading.download_now' => 'Start download now',
     'letter-downloads.labels.loading.return' => 'Return to the previous page',

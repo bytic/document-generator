@@ -30,8 +30,8 @@ $letters = $this->lettersManager ?? DocumentGeneratorModels::letters();
                 <tr>
                     <td class="name">PARENT:</td>
                     <td class="value">
-                        <a href="<?= $escape($this->item->getURL()); ?>">
-                            <?= $escape($this->item->getName()); ?>
+                        <a href="<?= $escape($this->letter_parent->getURL()); ?>">
+                            <?= $escape($this->letter_parent->getName()); ?>
                         </a>
                     </td>
                 </tr>
@@ -43,7 +43,7 @@ $letters = $this->lettersManager ?? DocumentGeneratorModels::letters();
             </table>
         <?php } else { ?>
             <?= $this->Messages()->info($letters->getMessage('dnx')); ?>
-            <?php if ($this->item) { ?>
+            <?php if ($this->letter_parent) { ?>
                 <?= $this->load('/letter-letters/modules/item/upload'); ?>
             <?php } ?>
         <?php } ?>

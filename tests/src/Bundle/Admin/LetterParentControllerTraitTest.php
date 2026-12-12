@@ -19,9 +19,9 @@ class LetterParentControllerTraitTest extends TestCase
         $controller->view();
 
         self::assertTrue($controller->parentViewCalled);
-        self::assertSame($item, $controller->payloadData['item']);
+        self::assertSame($item, $controller->payloadData['letter_parent']);
         self::assertSame($letter, $controller->payloadData['letter']);
-        self::assertTrue($controller->payloadData['letterParentUploadContext']);
+        self::assertSame('team', $controller->payloadData['letter_type']);
         self::assertSame(['team', 42], $manager->lookup);
     }
 
@@ -34,9 +34,9 @@ class LetterParentControllerTraitTest extends TestCase
         $controller->view();
 
         self::assertTrue($controller->parentViewCalled);
-        self::assertSame($item, $controller->payloadData['item']);
+        self::assertSame($item, $controller->payloadData['letter_parent']);
         self::assertNull($controller->payloadData['letter']);
-        self::assertTrue($controller->payloadData['letterParentUploadContext']);
+        self::assertSame('team', $controller->payloadData['letter_type']);
         self::assertSame(['team', 42], $manager->lookup);
     }
 
@@ -48,9 +48,9 @@ class LetterParentControllerTraitTest extends TestCase
         $controller->view();
 
         self::assertTrue($controller->parentViewCalled);
-        self::assertNull($controller->payloadData['item']);
+        self::assertNull($controller->payloadData['letter_parent']);
         self::assertNull($controller->payloadData['letter']);
-        self::assertTrue($controller->payloadData['letterParentUploadContext']);
+        self::assertNull($controller->payloadData['letter_type']);
         self::assertSame([], $manager->lookup);
     }
 

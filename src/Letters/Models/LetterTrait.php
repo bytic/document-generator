@@ -34,8 +34,10 @@ use TCPDF;
  *
  * @property int $id_item
  * @property string $type
- * @property string|null $orientation
- * @property string|null $format
+ * @property-read Orientation $orientation
+ * @property-write Orientation|string|null $orientation
+ * @property-read Format $format
+ * @property-write Format|string|null $format
  */
 trait LetterTrait
 {
@@ -46,12 +48,12 @@ trait LetterTrait
 
     public function getOrientation(): Orientation
     {
-        return Orientation::normalize($this->orientation);
+        return Orientation::normalize($this->getAttribute('orientation'));
     }
 
     public function setOrientation(Orientation|string|null $orientation): void
     {
-        $this->orientation = Orientation::normalize($orientation)->value;
+        $this->setAttribute('orientation', Orientation::normalize($orientation)->value);
     }
 
     public function getPdfOrientation(): string
@@ -61,12 +63,12 @@ trait LetterTrait
 
     public function getFormat(): Format
     {
-        return Format::normalize($this->format);
+        return Format::normalize($this->getAttribute('format'));
     }
 
     public function setFormat(Format|string|null $format): void
     {
-        $this->format = Format::normalize($format)->value;
+        $this->setAttribute('format', Format::normalize($format)->value);
     }
 
     public function getPdfFormat(): string

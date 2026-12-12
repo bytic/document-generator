@@ -116,16 +116,17 @@ class PdfLetterTraitTest extends AbstractTest
 
         $letter->setOrientation('P');
         self::assertSame(Orientation::Portrait, $letter->getOrientation());
-        self::assertSame('p', $letter->orientation);
+        self::assertSame('p', $letter->toArray()['orientation']);
         self::assertSame('P', $letter->getPdfOrientation());
 
         $letter->setOrientation(null);
         self::assertSame(Orientation::Landscape, $letter->getOrientation());
 
-        $letter->setOrientation(Orientation::Portrait);
-        self::assertSame('p', $letter->orientation);
+        $letter->orientation = Orientation::Portrait;
+        self::assertSame(Orientation::Portrait, $letter->orientation);
+        self::assertSame('p', $letter->toArray()['orientation']);
 
-        $letter->orientation = 'invalid';
+        $letter->setAttribute('orientation', 'invalid');
         self::assertSame(Orientation::Landscape, $letter->getOrientation());
     }
 
@@ -136,16 +137,17 @@ class PdfLetterTraitTest extends AbstractTest
 
         $letter->setFormat(' a3 ');
         self::assertSame(Format::A3, $letter->getFormat());
-        self::assertSame('A3', $letter->format);
+        self::assertSame('A3', $letter->toArray()['format']);
         self::assertSame('A3', $letter->getPdfFormat());
 
         $letter->setFormat(null);
-        self::assertSame('A4', $letter->format);
+        self::assertSame('A4', $letter->toArray()['format']);
 
-        $letter->setFormat(Format::A3);
-        self::assertSame('A3', $letter->format);
+        $letter->format = Format::A3;
+        self::assertSame(Format::A3, $letter->format);
+        self::assertSame('A3', $letter->toArray()['format']);
 
-        $letter->format = 'invalid';
+        $letter->setAttribute('format', 'invalid');
         self::assertSame(Format::A4, $letter->getFormat());
     }
 
@@ -160,8 +162,8 @@ class PdfLetterTraitTest extends AbstractTest
             }
         };
         $letter->id = 99;
-        $letter->orientation = null;
-        $letter->format = null;
+        $letter->setAttribute('orientation', null);
+        $letter->setAttribute('format', null);
 
         $mediaFile = new Media();
         $mediaFile->setFile(new File($letter->getMediaFilesystemDisk(), '/files/file.pdf'));

@@ -16,19 +16,14 @@ trait LetterParentControllerTrait
 
     protected function prepareLetterParentView($item): void
     {
-        $letter = null;
-        if ($item) {
-            $letter = $this->getLettersManager()->getByItem(
-                $item->getManager()->getMorphName(),
-                $item->id
-            ) ?: null;
-        }
+        $type = $item?->getManager()->getMorphName();
+        $letter = $item ? ($this->getLettersManager()->getByItem($type, $item->id) ?: null) : null;
 
         $this->payload()->with(
             [
                 'letter_parent' => $item,
                 'letter' => $letter,
-                'letter_type' => $item->getManager()->getMorphName(),
+                'letter_type' => $type,
             ]
         );
     }

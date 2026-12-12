@@ -76,13 +76,13 @@ class LetterParentPanelViewTest extends TestCase
     {
         $parent = (object)['id' => '42&"'];
         $view = new class($parent, $this->createLettersManager()) {
-            public $_parent;
-            public $_type = 'letter&"type';
+            public $letter_parent;
+            public $letter_type = 'letter&"type';
             public $lettersManager;
 
             public function __construct($parent, $lettersManager)
             {
-                $this->_parent = $parent;
+                $this->letter_parent = $parent;
                 $this->lettersManager = $lettersManager;
             }
         };
@@ -98,14 +98,15 @@ class LetterParentPanelViewTest extends TestCase
     {
         $view = new class($letter, $item, $lettersManager) {
             public $letter;
-            public $item;
+            public $letter_parent;
             public $lettersManager;
-            public bool $letterParentUploadContext = true;
+            public ?string $letter_type;
 
             public function __construct($letter, $item, $lettersManager)
             {
                 $this->letter = $letter;
-                $this->item = $item;
+                $this->letter_parent = $item;
+                $this->letter_type = $item?->getManager()->getMorphName();
                 $this->lettersManager = $lettersManager;
             }
 
@@ -121,7 +122,7 @@ class LetterParentPanelViewTest extends TestCase
 
             public function load(string $viewPath): string
             {
-                if ($viewPath !== 'DocumentGenerator/letter_letters/modules/item/upload') {
+                if ($viewPath !== '/letter-letters/modules/item/upload') {
                     throw new \RuntimeException('Unexpected view path: ' . $viewPath);
                 }
 
@@ -133,7 +134,7 @@ class LetterParentPanelViewTest extends TestCase
                 $bufferLevel = ob_get_level();
                 ob_start();
                 try {
-                    include PathsHelpers::views('/admin/letter_letters/modules/item/upload.php');
+                    include PathsHelpers::views('/admin/letter-letters/modules/item/upload.php');
 
                     return (string)ob_get_clean();
                 } finally {
@@ -148,7 +149,7 @@ class LetterParentPanelViewTest extends TestCase
             $bufferLevel = ob_get_level();
             ob_start();
             try {
-                include PathsHelpers::views('/admin/letter_parents/modules/panels/item-letter.php');
+                include PathsHelpers::views('/admin/letter-parents/modules/panels/item-letter.php');
 
                 return (string)ob_get_clean();
             } finally {
@@ -167,7 +168,7 @@ class LetterParentPanelViewTest extends TestCase
             $bufferLevel = ob_get_level();
             ob_start();
             try {
-                include PathsHelpers::views('/admin/letter_letters/modules/item/upload.php');
+                include PathsHelpers::views('/admin/letter-letters/modules/item/upload.php');
 
                 return (string)ob_get_clean();
             } finally {

@@ -3,6 +3,11 @@
 namespace ByTIC\DocumentGenerator\Tests;
 
 use ByTIC\DocumentGenerator\DocumentGeneratorProvider;
+use ByTIC\DocumentGenerator\LetterDownloads\Models\LetterDownloads;
+use ByTIC\DocumentGenerator\LetterFields\Models\LetterFields;
+use ByTIC\DocumentGenerator\LetterIssuers\Models\LetterIssuers;
+use ByTIC\DocumentGenerator\Letters\Models\Letters;
+use ByTIC\DocumentGenerator\LetterStats\Models\LetterStats;
 use ByTIC\DocumentGenerator\Utility\PathsHelpers;
 use Nip\I18n\Loader\PhpFileLoader;
 use Nip\I18n\Translator;
@@ -32,15 +37,38 @@ class DocumentGeneratorProviderTest extends TestCase
         $translator->addLoader('php', new PhpFileLoader());
         $translator->addResource('php', PathsHelpers::resources('/lang/en'), 'en');
 
-        self::assertSame('Letters', $translator->trans('letters.labels.title'));
+        self::assertSame('Letters', $translator->trans('letter-letters.labels.title'));
         self::assertSame('Letter fields', $translator->trans('letter-fields.labels.title'));
         self::assertSame('Preparing your letter', $translator->trans('letter-downloads.labels.loading.title'));
+    }
+
+    public function testEachModelResolvesItsControllerRootTranslations(): void
+    {
+        $models = [
+            [Letters::class, 'Letters', 'Scrisori'],
+            [LetterFields::class, 'Letter fields', 'Campuri scrisoare'],
+            [LetterDownloads::class, 'Download letter', 'Descarca scrisoarea'],
+            [LetterStats::class, 'Letter statistics', 'Statistici scrisori'],
+            [LetterIssuers::class, 'Letter issuers', 'Emitenti scrisori'],
+        ];
+
+        foreach (['en' => 1, 'ro' => 2] as $locale => $titleIndex) {
+            $translator = new Translator($locale);
+            $translator->addLoader('php', new PhpFileLoader());
+            $translator->addResource('php', PathsHelpers::resources('/lang/' . $locale), $locale);
+
+            foreach ($models as $model) {
+                $manager = new $model[0]();
+                $manager->setTranslator($translator);
+                self::assertSame($model[$titleIndex], $manager->getLabel('title'));
+            }
+        }
     }
 
     private function loadCatalog(string $locale): array
     {
         $catalog = [];
-        foreach (['letters', 'letter-fields', 'letter-downloads'] as $root) {
+        foreach ([Letters::CONTROLLER, LetterFields::CONTROLLER, LetterDownloads::CONTROLLER, LetterStats::CONTROLLER, LetterIssuers::CONTROLLER] as $root) {
             $path = PathsHelpers::resources('/lang/' . $locale . '/' . $root . '.php');
             self::assertFileExists($path);
 

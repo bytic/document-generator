@@ -1,14 +1,19 @@
 <?php
+declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\Tests\Bundle\Frontend;
 
 use ByTIC\DocumentGenerator\Bundle\Frontend\Controllers\LetterControllerTrait;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
+use ByTIC\OmniCaptcha\Response;
 use Nip\Config\Config;
 use Nip\Container\Container;
 use Nip\Controllers\Response\ResponsePayload;
 use Symfony\Component\HttpFoundation\Request;
 
+/**
+ *
+ */
 class LetterControllerTraitTest extends AbstractTest
 {
     private $originalConfig;
@@ -107,9 +112,9 @@ class LetterControllerTraitTest extends AbstractTest
                 return true;
             }
 
-            public function getSiteKey(): string
+            public function render(): string
             {
-                return 'public-site-key';
+                return '<div>captcha</div>';
             }
         };
         $controller = new LetterDownloadTestController($request, $recipient, $modelManager, $payload, $manager);
@@ -117,7 +122,7 @@ class LetterControllerTraitTest extends AbstractTest
         $controller->download();
 
         self::assertTrue($payload->data->get('recaptchaEnabled'));
-        self::assertSame('public-site-key', $payload->data->get('recaptchaSiteKey'));
+        self::assertSame('<div>captcha</div>', $payload->data->get('captchaWidget'));
     }
 
     public function testDownloadShowsRecaptchaWhenManagerReportsDisabled(): void
@@ -133,7 +138,7 @@ class LetterControllerTraitTest extends AbstractTest
         $controller->download();
 
         self::assertTrue($payload->data->get('recaptchaEnabled'));
-        self::assertSame('public-site-key', $payload->data->get('recaptchaSiteKey'));
+        self::assertSame('<div>captcha</div>', $payload->data->get('captchaWidget'));
     }
 
     public function testGenerateRedirectsMissingRecaptchaResponseWithoutDownloading(): void
@@ -164,7 +169,7 @@ class LetterControllerTraitTest extends AbstractTest
             Request::create(
                 '/letters/generate?campaign=spring&type=old&id_item=999',
                 'POST',
-                ['g-recaptcha-response' => 'invalid-token']
+                ['cf-turnstile-response' => 'invalid-token']
             ),
             $manager
         );
@@ -185,7 +190,7 @@ class LetterControllerTraitTest extends AbstractTest
             Request::create(
                 '/letters/generate?campaign=spring&type=old&id_item=999',
                 'POST',
-                ['g-recaptcha-response' => 'valid-token']
+                ['cf-turnstile-response' => 'valid-token']
             ),
             $manager
         );
@@ -221,7 +226,7 @@ class LetterControllerTraitTest extends AbstractTest
             Request::create(
                 '/letters/generate?campaign=spring&type=old&id_item=999',
                 'POST',
-                ['g-recaptcha-response' => 'valid-token']
+                ['cf-turnstile-response' => 'valid-token']
             ),
             $manager
         );
@@ -318,22 +323,22 @@ class LetterControllerTraitTest extends AbstractTest
         bool $enabled,
         bool $successful = true,
         bool $throws = false,
-        ?string $siteKey = 'public-site-key'
+        ?string $widget = '<div>captcha</div>'
     ): object {
-        return new class($enabled, $successful, $throws, $siteKey) {
+        return new class($enabled, $successful, $throws, $widget) {
             public array $responses = [];
 
             private bool $enabled;
             private bool $successful;
             private bool $throws;
-            private ?string $siteKey;
+            private ?string $widget;
 
-            public function __construct(bool $enabled, bool $successful, bool $throws, ?string $siteKey)
+            public function __construct(bool $enabled, bool $successful, bool $throws, ?string $widget)
             {
                 $this->enabled = $enabled;
                 $this->successful = $successful;
                 $this->throws = $throws;
-                $this->siteKey = $siteKey;
+                $this->widget = $widget;
             }
 
             public function isEnabled(): bool
@@ -341,31 +346,23 @@ class LetterControllerTraitTest extends AbstractTest
                 return $this->enabled;
             }
 
-            public function getSiteKey(): ?string
+            public function render(): ?string
             {
-                return $this->siteKey;
+                return $this->widget;
             }
 
-            public function verify(string $response): object
+            public function verifyRequest(Request $request): Response
             {
+                $response = $request->request->get('cf-turnstile-response');
+                if (!$response) {
+                    return new Response(false);
+                }
                 $this->responses[] = $response;
                 if ($this->throws) {
                     throw new \RuntimeException('Verification failed');
                 }
 
-                return new class($this->successful) {
-                    private bool $successful;
-
-                    public function __construct(bool $successful)
-                    {
-                        $this->successful = $successful;
-                    }
-
-                    public function isSuccess(): bool
-                    {
-                        return $this->successful;
-                    }
-                };
+                return new Response($this->successful);
             }
         };
     }

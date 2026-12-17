@@ -32,13 +32,18 @@ trait LetterControllerTrait
                 'generationUrl' => $this->getGenerationUrl($recipient),
                 'returnUrl' => $this->getRecipientReturnUrl($recipient),
                 'recaptchaEnabled' => $this->isRecaptchaEnabled(),
-                'recaptchaSiteKey' => $this->getRecaptchaSiteKey(),
+                'captchaWidget' => $this->getCaptchaWidget(),
                 'recaptchaFailed' => $this->hasRecaptchaFailed(),
             ]
         );
         $payload->withFormat('html');
     }
 
+    /**
+     * @param $factory
+     * @param $payload
+     * @return Response
+     */
     public function downloadHtmlResponse($factory, $payload): Response
     {
         $view = $this->getView();

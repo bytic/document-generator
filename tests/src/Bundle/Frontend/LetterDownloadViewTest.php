@@ -59,16 +59,20 @@ class LetterDownloadViewTest extends TestCase
             $returnUrl = '/events/42';
             $countdown = 3;
             $recaptchaEnabled = true;
-            $recaptchaSiteKey = 'site&key';
+            $captchaWidget = (new \ByTIC\OmniCaptcha\CaptchaManager([
+                'provider' => 'turnstile',
+                'providers' => ['turnstile' => ['site_key' => 'site&key']],
+            ]))->render();
             $recaptchaFailed = false;
             ob_start();
             include PathsHelpers::views('/frontend/letter_downloads/download.php');
             $html = ob_get_clean();
 
             self::assertStringContainsString('<form method="post" action="' . $generationUrl . '"', $html);
-            self::assertStringContainsString('class="g-recaptcha"', $html);
+            self::assertStringContainsString('class="cf-turnstile"', $html);
             self::assertStringContainsString('data-sitekey="site&amp;key"', $html);
-            self::assertStringContainsString('https://www.google.com/recaptcha/api.js', $html);
+            self::assertStringContainsString('challenges.cloudflare.com', $html);
+            self::assertStringNotContainsString('https://www.google.com/recaptcha/api.js', $html);
             self::assertStringNotContainsString('letter-download-loading', $html);
         } finally {
             if ($previousTranslator) {

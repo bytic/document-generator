@@ -68,7 +68,6 @@
       <path value="$PROJECT_DIR$/vendor/bytic/filesystem" />
       <path value="$PROJECT_DIR$/vendor/bytic/flash" />
       <path value="$PROJECT_DIR$/vendor/bytic/google-analytics" />
-      <path value="$PROJECT_DIR$/vendor/bytic/google-recaptcha" />
       <path value="$PROJECT_DIR$/vendor/bytic/helpers" />
       <path value="$PROJECT_DIR$/vendor/bytic/html-helpers" />
       <path value="$PROJECT_DIR$/vendor/bytic/http" />
@@ -121,7 +120,6 @@
       <path value="$PROJECT_DIR$/vendor/fidry/cpu-core-counter" />
       <path value="$PROJECT_DIR$/vendor/filp/whoops" />
       <path value="$PROJECT_DIR$/vendor/friendsofphp/php-cs-fixer" />
-      <path value="$PROJECT_DIR$/vendor/google/recaptcha" />
       <path value="$PROJECT_DIR$/vendor/hamcrest/hamcrest-php" />
       <path value="$PROJECT_DIR$/vendor/html2text/html2text" />
       <path value="$PROJECT_DIR$/vendor/intervention/gif" />
@@ -291,6 +289,7 @@
       <path value="$PROJECT_DIR$/vendor/webmozart/assert" />
       <path value="$PROJECT_DIR$/vendor/webmozart/path-util" />
       <path value="$PROJECT_DIR$/vendor/weirdan/doctrine-psalm-plugin" />
+      <path value="$PROJECT_DIR$/vendor/bytic/omni-captcha" />
     </include_path>
   </component>
   <component name="PhpStan">

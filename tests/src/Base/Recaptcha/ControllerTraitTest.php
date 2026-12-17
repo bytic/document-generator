@@ -1,9 +1,11 @@
 <?php
+declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\Tests\Base\Recaptcha;
 
 use ByTIC\DocumentGenerator\Base\Recaptcha\ControllerTrait;
 use ByTIC\DocumentGenerator\Tests\AbstractTest;
+use ByTIC\OmniCaptcha\Response;
 use Nip\Config\Config;
 use Nip\Container\Container;
 use Symfony\Component\HttpFoundation\Request;
@@ -29,20 +31,20 @@ class ControllerTraitTest extends AbstractTest
 
         self::assertFalse($controller->recaptchaEnabled());
         self::assertTrue($controller->recaptchaValid());
-        self::assertNull($controller->recaptchaSiteKey());
+        self::assertNull($controller->captchaWidget());
         self::assertSame(0, $controller->managerLookups);
     }
 
-    public function testEnabledRecaptchaExposesSiteKeyAndFailureMarker(): void
+    public function testEnabledRecaptchaExposesWidgetAndFailureMarker(): void
     {
         $this->setRecaptchaConfig(true);
         $controller = new RecaptchaControllerTraitTestController(
             Request::create('/download?recaptcha_failed=1'),
-            $this->createManager(true, 'public-site-key')
+            $this->createManager(true, '<div>captcha</div>')
         );
 
         self::assertTrue($controller->recaptchaEnabled());
-        self::assertSame('public-site-key', $controller->recaptchaSiteKey());
+        self::assertSame('<div>captcha</div>', $controller->captchaWidget());
         self::assertTrue($controller->recaptchaFailed());
     }
 
@@ -51,11 +53,11 @@ class ControllerTraitTest extends AbstractTest
         $this->setRecaptchaConfig(true);
         $validManager = $this->createManager(true);
         $validController = new RecaptchaControllerTraitTestController(
-            Request::create('/generate', 'POST', ['g-recaptcha-response' => 'valid-token']),
+            Request::create('/generate', 'POST', ['cf-turnstile-response' => 'valid-token']),
             $validManager
         );
         $invalidController = new RecaptchaControllerTraitTestController(
-            Request::create('/generate', 'POST', ['g-recaptcha-response' => 'invalid-token']),
+            Request::create('/generate', 'POST', ['cf-turnstile-response' => 'invalid-token']),
             $this->createManager(false)
         );
 
@@ -67,14 +69,14 @@ class ControllerTraitTest extends AbstractTest
     public function testUnavailableOrThrowingManagerFailsClosed(): void
     {
         $this->setRecaptchaConfig(true);
-        $request = Request::create('/generate', 'POST', ['g-recaptcha-response' => 'valid-token']);
+        $request = Request::create('/generate', 'POST', ['cf-turnstile-response' => 'valid-token']);
         $missingManager = new RecaptchaControllerTraitTestController($request, null);
         $throwingManager = new RecaptchaControllerTraitTestController($request, null, true);
 
         self::assertFalse($missingManager->recaptchaValid());
-        self::assertNull($missingManager->recaptchaSiteKey());
+        self::assertNull($missingManager->captchaWidget());
         self::assertFalse($throwingManager->recaptchaValid());
-        self::assertNull($throwingManager->recaptchaSiteKey());
+        self::assertNull($throwingManager->captchaWidget());
     }
 
     private function setRecaptchaConfig(bool $enabled): void
@@ -84,42 +86,34 @@ class ControllerTraitTest extends AbstractTest
         Container::getInstance()->set('config', new Config($config, true));
     }
 
-    private function createManager(bool $successful, ?string $siteKey = null): object
+    private function createManager(bool $successful, ?string $widget = null): object
     {
-        return new class($successful, $siteKey) {
+        return new class($successful, $widget) {
             public array $responses = [];
 
             private bool $successful;
-            private ?string $siteKey;
+            private ?string $widget;
 
-            public function __construct(bool $successful, ?string $siteKey)
+            public function __construct(bool $successful, ?string $widget)
             {
                 $this->successful = $successful;
-                $this->siteKey = $siteKey;
+                $this->widget = $widget;
             }
 
-            public function getSiteKey(): ?string
+            public function render(): ?string
             {
-                return $this->siteKey;
+                return $this->widget;
             }
 
-            public function verify(string $response): object
+            public function verifyRequest(Request $request): Response
             {
+                $response = $request->request->get('cf-turnstile-response');
+                if (!$response) {
+                    return new Response(false);
+                }
                 $this->responses[] = $response;
 
-                return new class($this->successful) {
-                    private bool $successful;
-
-                    public function __construct(bool $successful)
-                    {
-                        $this->successful = $successful;
-                    }
-
-                    public function isSuccess(): bool
-                    {
-                        return $this->successful;
-                    }
-                };
+                return new Response($this->successful);
             }
         };
     }
@@ -147,9 +141,9 @@ class RecaptchaControllerTraitTestController
         return $this->isRecaptchaEnabled();
     }
 
-    public function recaptchaSiteKey(): ?string
+    public function captchaWidget(): ?string
     {
-        return $this->getRecaptchaSiteKey();
+        return $this->getCaptchaWidget();
     }
 
     public function recaptchaFailed(): bool

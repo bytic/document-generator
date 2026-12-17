@@ -44,13 +44,15 @@ When no letter exists, the panel reuses `resources/views/admin/letter-letters/mo
 
 ### Frontend letter downloads
 
-The frontend letter controller trait provides a `download()` action before `generate()` is called. Add a route for both actions and link users to `download`; when reCAPTCHA is disabled, the page uses a three-second countdown before starting generation in a hidden frame and returns to the recipient's canonical URL. When reCAPTCHA is enabled, users must complete the widget and submit its response before generation.
+The frontend letter controller trait provides a `download()` action before `generate()` is called. Add a route for both actions and link users to `download`; when CAPTCHA is disabled, the page uses a three-second countdown before starting generation in a hidden frame and returns to the recipient's canonical URL. When CAPTCHA is enabled, users must complete the widget and submit its response before generation.
 
 The generation URL preserves the current query parameters and updates `type` and `id_item` from the resolved recipient. Override `getGenerationUrl()`, `getLetterRecipientQuery()`, or `getRecipientReturnUrl()` in the consuming controller when an application uses custom routes or recipient identifiers. The shared template is `DocumentGenerator/letter_downloads/download`; override `getDownloadViewPath()` or the `downloadHtmlResponse()` response method to customize the page.
 
 English and Romanian package catalogs are registered from `resources/lang` by `DocumentGeneratorProvider`. Translation files are named after each model's controller root (for example, `letter-letters.php` and `letter-fields.php`); each file keeps its full root-prefixed translation keys.
 
-reCAPTCHA protection for letter downloads is disabled by default. Enable it in the application configuration with `document-generator.recaptcha.enabled` (or set `'recaptcha' => ['enabled' => true]` in `config/document-generator.php`); when enabled, users must complete the widget before the letter is generated. The Google integration is provided by `bytic/google-recaptcha`, which this package declares as a development dependency. Applications that enable reCAPTCHA in production must also install it with `composer require bytic/google-recaptcha` and configure `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET_KEY`; a missing verifier or unsuccessful response blocks generation.
+If Packagist cannot resolve Omni CAPTCHA, register the upstream repository in the application first with `composer config repositories.omni-captcha vcs https://github.com/bytic/omni-captcha.git`.
+
+CAPTCHA protection for letter downloads is disabled by default. Enable it in the application configuration with `document-generator.recaptcha.enabled` (or set `'recaptcha' => ['enabled' => true]` in `config/document-generator.php`); when enabled, users must complete the widget before the letter is generated. Applications that enable protection must install `composer require "bytic/omni-captcha:^1.0.2"` and the SDK for the configured provider. For Google reCAPTCHA, install `google/recaptcha` and set `GOOGLE_RECAPTCHA_SITE_KEY` and `GOOGLE_RECAPTCHA_SECRET_KEY`. For Turnstile or Enterprise, follow the [Omni CAPTCHA configuration guide](https://github.com/bytic/omni-captcha#configuration). A missing verifier or unsuccessful response blocks generation.
 
 ### PDF engine compatibility
 

@@ -1,4 +1,5 @@
 <?php
+declare(strict_types=1);
 
 return [
     'letter-downloads.labels.title' => 'Descarca scrisoarea',
@@ -28,7 +29,7 @@ return [
     'letter-downloads.labels.loading.return' => 'Revino la pagina anterioara',
     'letter-downloads.labels.loading.no_javascript' => 'Descarcarea automata nu este disponibila. Foloseste linkul de mai jos pentru a o porni.',
     'letter-downloads.labels.recaptcha.title' => 'Confirma ca nu esti un robot',
-    'letter-downloads.labels.recaptcha.description' => 'Completeaza reCAPTCHA inainte de a descarca scrisoarea.',
+    'letter-downloads.labels.recaptcha.description' => 'Completeaza CAPTCHA inainte de a descarca scrisoarea.',
     'letter-downloads.labels.recaptcha.submit' => 'Verifica si descarca',
-    'letter-downloads.labels.recaptcha.failed' => 'Te rugam sa confirmi reCAPTCHA inainte de a descarca scrisoarea.',
+    'letter-downloads.labels.recaptcha.failed' => 'Te rugam sa confirmi CAPTCHA inainte de a descarca scrisoarea.',
 ];

@@ -7,7 +7,6 @@ $generationUrl = $escape($generationUrl ?? '');
 $returnUrl = $escape($returnUrl ?? '');
 $countdown = max(1, (int)($countdown ?? 3));
 $recaptchaEnabled = !empty($recaptchaEnabled);
-$recaptchaSiteKey = $escape($recaptchaSiteKey ?? '');
 $recaptchaFailed = !empty($recaptchaFailed);
 ?>
 <style>
@@ -45,7 +44,7 @@ $recaptchaFailed = !empty($recaptchaFailed);
     .letter-download progress::-webkit-progress-bar { background: #e6edfa; }
     .letter-download progress::-webkit-progress-value { background: #3267ee; }
     .letter-download progress::-moz-progress-bar { background: #3267ee; }
-    .letter-download .g-recaptcha {
+    .letter-download .captcha-widget {
         display: flex;
         justify-content: safe center;
         overflow-x: auto;
@@ -107,7 +106,7 @@ $recaptchaFailed = !empty($recaptchaFailed);
                 <p role="alert"><?= translator()->trans('letter-downloads.labels.recaptcha.failed'); ?></p>
             <?php endif; ?>
             <form method="post" action="<?= $generationUrl; ?>">
-                <div class="g-recaptcha" data-sitekey="<?= $recaptchaSiteKey; ?>"></div>
+                <div class="captcha-widget"><?= $captchaWidget ?? ''; ?></div>
                 <button class="letter-download-start" type="submit">
                     <?= translator()->trans('letter-downloads.labels.recaptcha.submit'); ?>
                 </button>
@@ -144,9 +143,7 @@ $recaptchaFailed = !empty($recaptchaFailed);
         <span aria-hidden="true">←</span> <?= translator()->trans('letter-downloads.labels.loading.return'); ?>
     </a>
 </main>
-<?php if ($recaptchaEnabled): ?>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<?php else: ?>
+<?php if (!$recaptchaEnabled): ?>
 <script>
     (() => {
         const page = document.querySelector('.letter-download-loading');

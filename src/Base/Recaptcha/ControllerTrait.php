@@ -3,21 +3,25 @@ declare(strict_types=1);
 
 namespace ByTIC\DocumentGenerator\Base\Recaptcha;
 
-use ByTIC\GoogleRecaptcha\Utility\GoogleRecaptcha;
+use ByTIC\DocumentGenerator\Utility\PackageConfig;
+use ByTIC\OmniCaptcha\CaptchaManager;
+use ByTIC\OmniCaptcha\Utility\Captcha;
+use Throwable;
 
+/**
+ *
+ */
 trait ControllerTrait
 {
-    protected function getRecaptchaSiteKey(): ?string
+    protected function getCaptchaWidget(): ?string
     {
         if (!$this->isRecaptchaEnabled()) {
             return null;
         }
 
         try {
-            $recaptchaManager = $this->getRecaptchaManager();
-
-            return $recaptchaManager ? $recaptchaManager->getSiteKey() : null;
-        } catch (\Throwable $exception) {
+            return $this->getRecaptchaManager()?->render();
+        } catch (Throwable) {
             return null;
         }
     }
@@ -34,29 +38,23 @@ trait ControllerTrait
         }
 
         try {
-            $recaptchaManager = $this->getRecaptchaManager();
-            $response = $this->getRequest()->request->get('g-recaptcha-response');
-
-            return $recaptchaManager !== null
-                && is_string($response)
-                && trim($response) !== ''
-                && $recaptchaManager->verify($response)->isSuccess();
-        } catch (\Throwable $exception) {
+            return $this->getRecaptchaManager()?->verifyRequest($this->getRequest())->isSuccess() ?? false;
+        } catch (Throwable) {
             return false;
         }
     }
 
-    protected function getRecaptchaManager()
+    protected function getRecaptchaManager(): ?CaptchaManager
     {
-        if (!class_exists(GoogleRecaptcha::class)) {
+        if (!class_exists(Captcha::class)) {
             return null;
         }
 
-        return GoogleRecaptcha::getManager();
+        return Captcha::getManager();
     }
 
     protected function isRecaptchaEnabled(): bool
     {
-        return function_exists('config') && config('document-generator.recaptcha.enabled', false) === true;
+        return PackageConfig::isRecaptchaEnabled();
     }
 }

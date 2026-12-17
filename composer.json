@@ -28,6 +28,12 @@
       "ByTIC\\DocumentGenerator\\Tests\\Fixtures\\": "tests/fixtures"
     }
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/bytic/omni-captcha.git"
+    }
+  ],
   "require": {
     "php": "^8.2",
     "bytic/actions": "^1.0|^2.0|dev-main",
@@ -49,7 +55,7 @@
     "bytic/console": "^1.0|^2.0",
     "phpoffice/phpspreadsheet": "^5.0",
     "bytic/phpqatools": "^1.0",
-    "bytic/google-recaptcha": "^1.0"
+    "bytic/omni-captcha": "^1.0.2"
   },
   "suggest": {
     "bytic/controllers": "^1.0|^2.0",
